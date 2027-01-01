@@ -46,6 +46,14 @@ h2{font-size:1.25rem;line-height:1.25;margin-bottom:12px}
 .bu{color:var(--suau);border:2px dashed #4a5c96;border-radius:12px;padding:26px 22px;max-width:62ch}
 .lk{display:flex;flex-wrap:wrap;gap:10px}.lk a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px;border-radius:22px;border:2px solid var(--cel);color:var(--cel);font-weight:600;text-decoration:none}
 .lk a.n{border-color:var(--groc);color:var(--groc)}.lk a:hover{background:#fff;border-color:#fff;color:#14183a}.lk svg{flex:none}
+/* vídeo del títol */
+#tit{cursor:pointer}#tit:hover text,#tit:focus-visible text{fill:#fff}#tit:focus{outline:none}#tit:focus-visible rect{stroke:#fff;stroke-width:2}
+#vid{width:min(920px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);overflow:auto;border:2px solid #3a4f92;border-radius:14px;padding:0;background:#0b1136;color:var(--ink)}#vid::backdrop{background:#000c}
+.vh{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 20px}.vh h2{margin:0;flex:1}
+.vh button{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--cel);background:none;color:var(--cel);font:700 1.25rem/1 Georgia,serif;cursor:pointer}.vh button:hover,.vh [aria-expanded=true]{background:var(--cel);color:#0b1136}#vx{border-color:var(--suau);color:var(--suau);font-family:Arial,sans-serif}
+#vid video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+#vt{padding:26px 20px;background:#16265a;display:grid;gap:12px;justify-items:start}#vt label{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:var(--groc);color:#14183a;font-weight:700;cursor:pointer}#vt label:focus-within{outline:3px solid #fff;outline-offset:3px}
+#vi{padding:18px 20px 24px;display:grid;gap:14px}#vi p{max-width:68ch}#vi dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px}#vi dt{color:var(--suau)}#vi dd{margin:0}#vi h3{font-size:1.08rem;color:var(--groc)}
 @media(prefers-reduced-motion:reduce){.ob img{transition:none}}
 </style>
 </head>
@@ -54,6 +62,12 @@ h2{font-size:1.25rem;line-height:1.25;margin-bottom:12px}
 <div id="sc"><svg id="map" viewBox="0 0 1024 763" role="group" aria-label="Mapa de les disciplines. Cada nom obre el seu tema."></svg></div>
 <p id="clau"><svg width="16" height="16" viewBox="-10 -10 20 20" aria-hidden="true"><path fill="#fff04d" d="M0-10L2.6-2.6 10 0 2.6 2.6 0 10-2.6 2.6-10 0-2.6-2.6Z"/></svg>Temes que ja tenen contingut</p>
 <a id="bib" href="#biblioteca">O com justificar una biblioteca &gt;</a></main>
+<dialog id="vid" aria-labelledby="vn"><div class="vh"><h2 id="vn">Quina disciplina conté l'altra?</h2><button id="vb" type="button" aria-expanded="false" aria-controls="vi" aria-label="Informació sobre el fragment" title="Informació sobre el fragment">i</button><button id="vx" type="button" aria-label="Tanca">×</button></div>
+<video id="vv" controls playsinline hidden></video>
+<div id="vt" hidden><p>El vídeo no és en aquest web. Si tens el fragment a l'ordinador, tria'l i es reproduirà aquí sense pujar-se enlloc.</p><label>Tria el vídeo<input class="sr" id="vf" type="file" accept="video/*"></label></div>
+<div id="vi" hidden><dl><dt>Sèrie</dt><dd><i>The Big Bang Theory</i> (CBS, 2007–2019)</dd><dt>Capítol</dt><dd>Temporada 4, episodi 3: <i>The Zazzy Substitution</i> (2010)</dd><dt>Fragment</dt><dd>Del minut 9:24 al 12:23, a la cafeteria de la universitat</dd><dt>Hi surten</dt><dd>Sheldon Cooper, físic teòric, i Amy Farrah Fowler, neurobiòloga, amb Leonard, Howard i Raj</dd></dl>
+<h3>De què discuteixen</h3><p>Amy considera que la física teòrica queda curta al costat de les aplicacions reals de la neurobiologia. Sheldon respon que una teoria que ho unifiqui tot també haurà d'explicar la neurobiologia. Amy hi dona la volta: si ella aconsegueix descriure com pensa el cervell, podrà explicar també com Sheldon arriba a la seva teoria, i la física quedarà dins del seu camp. Ell la titlla de psicologisme i recorda que Frege ja ho havia rebatut al segle XIX. Com que cap dels dos no cedeix, voten posar fi a la relació.</p>
+<h3>Què té a veure amb el mapa</h3><p>Tots dos volen posar la seva disciplina a dalt de tot, i tots dos tenen part de raó: la física explica la matèria de què és fet el cervell, i el cervell és qui fa la física. Per això aquest mapa no és una escala, sinó una xarxa: es pot començar per qualsevol punt i arribar a tots els altres.</p></div></dialog>
 <section id="fin" hidden><div></div></section>
 <script>
 {
@@ -128,7 +142,7 @@ let h='<g aria-hidden="true">';
 for(let i=0;i<520;i++){const x=rnd()*2600-790,y=rnd()*900-260,r=rnd();h+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(.4+r*r*1.5).toFixed(1)}" fill="${r>.8?'#d6c8ff':'#fff'}" opacity="${(.25+rnd()*.6).toFixed(2)}"/>`}
 h+=`<path d="M-900 470L-500 520L-260 455L0 492L60 500L110 545L190 548L300 562L350 600L430 622L500 655L560 668L622 692L660 672L640 640L634 600L655 560L720 530L800 520L880 486L940 478L1024 500L1300 440L1600 500L2000 470V1500H-900Z" fill="#000"/>
 <g fill="#000"><path transform="translate(0 14)" d="M652 482Q655 474 662 475Q670 477 668 486Q676 494 674 508L679 538L672 540L666 516L662 540H655L656 510Q648 500 652 482Z"/><path d="M330 492Q338 486 343 494Q344 502 340 506Q350 516 346 536L350 580H328L327 530Q322 512 332 505Z"/></g></g>`;
-h+='<text style="font:500 30px Montserrat,Arial,sans-serif" x="180" y="44" fill="#fff04d">el mapa de</text><text style="font:400 50px Anton,Impact,sans-serif" x="192" y="101" fill="#4a90e8" textLength="282" lengthAdjust="spacingAndGlyphs">LA CURIOSITAT</text>';
+h+='<g id="tit" role="button" tabindex="0" aria-haspopup="dialog" aria-label="El mapa de la curiositat: obre el vídeo"><rect x="42" y="14" width="300" height="96" rx="8" fill="#fff" fill-opacity="0"/><text style="font:500 30px Montserrat,Arial,sans-serif" x="180" y="44" fill="#fff04d">el mapa de</text><text style="font:400 50px Anton,Impact,sans-serif" x="192" y="101" fill="#4a90e8" textLength="282" lengthAdjust="spacingAndGlyphs">LA CURIOSITAT</text></g>';
 h+='<g fill="none" stroke="#e8604c" stroke-width="5.5" aria-hidden="true">'+Ln.map(l=>`<path d="${l[0]}"/>`).join('')+'</g><g aria-hidden="true">'+Ln.map(l=>`<circle cx="${l[1]}" cy="${l[2]}" r="${l[3]}" fill="#e8604c"/><circle cx="${l[1]}" cy="${l[2]}" r="${(l[3]*.45).toFixed(1)}" fill="#ffe08a"/>`).join('')+'</g>';
 const te=id=>OBRES.some(o=>o.tema==id)||Object.keys(T).some(k=>T[k][2]==id&&te(k));
 const STAR='M0-10L2.6-2.6 10 0 2.6 2.6 0 10-2.6 2.6-10 0-2.6-2.6Z';
@@ -141,6 +155,16 @@ if(te(g.dataset.id))l.insertAdjacentHTML('beforeend',`<path class="st" d="${STAR
 const obre=g=>{location.hash=g.dataset.id};
 $('#map').addEventListener('click',e=>{const g=e.target.closest('.t');if(g)obre(g)});
 $('#map').addEventListener('keydown',e=>{const g=e.target.closest('.t');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();obre(g)}});
+/* ---- vídeo del títol: si el fitxer no hi és, deixa triar-lo de l'ordinador ---- */
+const vid=$('#vid'),vv=$('#vv');
+const falta=()=>{vv.hidden=true;$('#vt').hidden=false;info(true)};
+const info=x=>{$('#vi').hidden=!x;$('#vb').setAttribute('aria-expanded',x)};
+vv.addEventListener('error',falta);vv.addEventListener('loadedmetadata',()=>{vv.hidden=false;$('#vt').hidden=true});
+const obreV=()=>{vid.showModal();if(!vv.src){vv.hidden=false;vv.src='video/fragment-mapa.mp4'}if($('#vt').hidden)vv.play().catch(()=>{})};
+$('#tit').addEventListener('click',obreV);$('#tit').addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();obreV()}});
+$('#vb').addEventListener('click',()=>info($('#vi').hidden));$('#vx').addEventListener('click',()=>vid.close());
+vid.addEventListener('close',()=>vv.pause());vid.addEventListener('click',e=>{if(e.target==vid)vid.close()});
+$('#vf').addEventListener('change',e=>{const f=e.target.files[0];if(f){vv.src=URL.createObjectURL(f);vv.play().catch(()=>{})}});
 /* ---- finestres ---- */
 const str=`<svg width="14" height="14" viewBox="-10 -10 20 20" aria-hidden="true"><path fill="currentColor" d="${STAR}"/></svg>`;
 const en=id=>`<a class="${T[id][4]?'n':''}" href="#${id}">${te(id)?str:''}${T[id][0]}</a>`;
