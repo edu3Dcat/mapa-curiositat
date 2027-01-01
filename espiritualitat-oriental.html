@@ -1,0 +1,533 @@
+<!doctype html><html lang="ca"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><nav id="molla" aria-label="On ets"><a class="e" href="./#pensament">← Enrere</a><ol><li><a href="./">Mapa de la curiositat</a></li><li><a href="./#pensament">Història del pensament</a></li><li aria-current="page">Espiritualitat oriental</li></ol></nav>
+<title>Espiritualitat oriental</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Tiro+Devanagari+Sanskrit&display=swap">
+<style>
+/* Layout: una columna; capçalera amb ॐ i botó PDF, signe ॐ, gràfic interactiu, fites, vista prèvia del pòster */
+:root{
+  --bg:#f7f6f9; --panel:#ffffff; --fg:#1d1c22; --muted:#5b5966; --line:#dcdae3; --grid:#e6e4eb; --axis:#8f8d99;
+  --ghost:#ecd3e3; --hindu:#b83f8f; --hindu-dk:#7a265e; --india:#3f5fc4; --xina:#1f8574; --fil:#a33a2c; --japo:#c27417; --dot:#ffffff;
+  --btn-bg:#1d1c22; --btn-fg:#ffffff;
+  --sans:"Source Sans 3","Segoe UI",system-ui,sans-serif; --deva:"Tiro Devanagari Sanskrit","Noto Serif Devanagari",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#18171c; --panel:#222128; --fg:#ecebf0; --muted:#a9a7b5; --line:#36353e; --grid:#2c2b33; --axis:#6d6b78;
+  --ghost:#4d2d43; --hindu:#e070bd; --hindu-dk:#f0a3d6; --india:#7d96f0; --xina:#4cc2ac; --fil:#e47a68; --japo:#eeae5e; --dot:#222128;
+  --btn-bg:#ecebf0; --btn-fg:#18171c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#18171c; --panel:#222128; --fg:#ecebf0; --muted:#a9a7b5; --line:#36353e; --grid:#2c2b33; --axis:#6d6b78;
+  --ghost:#4d2d43; --hindu:#e070bd; --hindu-dk:#f0a3d6; --india:#7d96f0; --xina:#4cc2ac; --fil:#e47a68; --japo:#eeae5e; --dot:#222128;
+  --btn-bg:#ecebf0; --btn-fg:#18171c; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--sans)}
+[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:28px 56px;display:grid;gap:28px}
+h1,h2,h3{margin:0;text-wrap:balance;font-weight:700}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.1}
+h2{font-size:1.35rem}
+h3{font-size:1rem}
+p{margin:0}
+.muted{color:var(--muted)}
+.eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.om-big{font-family:var(--deva);font-size:clamp(4rem,10vw,6rem);line-height:1;color:var(--hindu);background:none;border:0;padding:0 4px;border-radius:12px;cursor:zoom-in}
+.om-big:hover{opacity:.85}
+.om-big:focus-visible,.om-close:focus-visible{outline:3px solid var(--india);outline-offset:4px}
+.om-overlay{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));cursor:zoom-out;animation:omfade .25s ease}
+.om-overlay .om-huge{font-family:var(--deva);font-size:min(78vw,72vh);line-height:1;color:var(--hindu);user-select:none}
+.om-overlay .om-cap{position:absolute;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom,0px));text-align:center;font-size:.9rem;color:var(--muted);padding-inline:16px}
+.om-close{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:inherit;font-size:1.4rem;line-height:1;cursor:pointer}
+@keyframes omfade{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.om-overlay{animation:none}}
+.head-text{flex:1 1 320px;min-width:0;display:grid;gap:6px}
+.head-text p{max-width:62ch;color:var(--muted)}
+.actions{display:grid;gap:6px;justify-items:start}
+.btn{font:inherit;font-weight:600;font-size:.95rem;border:0;border-radius:10px;padding:11px 18px;background:var(--btn-bg);color:var(--btn-fg);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{opacity:.88}
+.btn:focus-visible,.chip:focus-visible,.row-hit:focus-visible{outline:3px solid var(--india);outline-offset:2px}
+.btn[disabled]{opacity:.55;cursor:progress}
+.btn svg{width:18px;height:18px}
+.status{font-size:.85rem;color:var(--muted);min-height:1.3em}
+section{display:grid;gap:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+.om-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px 28px;align-items:start;margin-bottom:6px}
+.om-facts{display:grid;gap:10px;font-size:.9rem}
+.om-facts > div{display:grid;gap:2px;border-top:1px solid var(--line);padding-top:8px}
+.om-facts .k{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.om-text{display:grid;gap:10px;max-width:68ch}
+@media (max-width:720px){.om-intro{grid-template-columns:1fr}}
+.om-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.om-card{display:grid;gap:8px;align-content:start;border-top:3px solid var(--hindu);padding-top:12px}
+.om-card svg{width:84px;height:72px}
+.om-card .state{color:var(--hindu-dk);font-weight:600;font-size:.92rem}
+.om-card p{font-size:.92rem}
+.note{font-size:.88rem;color:var(--muted);max-width:80ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.88rem;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}
+.chip i{width:18px;height:9px;border-radius:5px;display:inline-block}
+.chip[aria-pressed="false"]{opacity:.45}
+.chip.reset{color:var(--muted)}
+.chart{overflow-x:auto;margin-top:6px}
+.chart svg{display:block;width:100%;min-width:760px;height:auto}
+.chart text{font-family:var(--sans)}
+.row-hit{cursor:pointer}
+.row-hit:hover .hit-bg{fill:var(--grid)}
+.fites{display:grid;gap:0}
+.fita{display:grid;grid-template-columns:190px minmax(0,1fr);gap:4px 20px;padding-block:14px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.fita:last-child{border-bottom:1px solid var(--line)}
+.fita .when{font-weight:600;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:8px}
+.fita .when i{width:10px;height:10px;border-radius:2px;display:inline-block;flex:none;transform:translateY(1px)}
+.fita .body{display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px 16px;align-items:start}
+.fita .txt{display:grid;gap:4px;min-width:0}
+.thumb{padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);cursor:zoom-in;line-height:0;width:112px}
+.thumb svg{width:100%;height:auto;display:block}
+.thumb:hover{border-color:var(--axis)}
+.thumb:focus-visible{outline:3px solid var(--india);outline-offset:2px}
+.illu-overlay{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;overflow-y:auto;padding:calc(72px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px));cursor:zoom-out;animation:omfade .25s ease}
+.illu-overlay .om-close{position:fixed}
+.illu-wrap{margin:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px 40px;max-width:1240px;width:100%}
+.illu-overlay .illu-big{line-height:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;flex:0 1 auto;max-width:100%}
+.illu-overlay .illu-big svg{width:min(92vw,calc((100vh - 160px) * 4 / 3),720px);height:auto;display:block}
+.illu-overlay .illu-cap{display:grid;gap:10px;flex:1 1 320px;max-width:48ch;min-width:0;cursor:auto}
+.illu-overlay .illu-cap b{font-size:1.5rem;line-height:1.2}
+.illu-overlay .illu-cap .sub{color:var(--muted);font-size:.92rem;display:flex;align-items:center;gap:8px}
+.illu-overlay .illu-cap .sub i{width:10px;height:10px;border-radius:2px;display:inline-block;flex:none}
+.illu-overlay .illu-cap .what{border-top:1px solid var(--line);padding-top:10px}
+.illu-overlay .illu-cap .k{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.illu-overlay .illu-cap .hint{font-size:.82rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.illu-overlay{animation:none}}
+.fita .tag{font-size:.8rem;color:var(--muted)}
+.fita.flash{animation:flash 1.4s ease}
+@keyframes flash{0%{background:var(--grid)}100%{background:transparent}}
+@media (max-width:620px){.fita{grid-template-columns:1fr}}
+.preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.sheet{display:grid;gap:6px;min-width:0}
+.sheet-frame{position:relative;width:100%;aspect-ratio:1123/794;max-width:100%;overflow:hidden;border:1px solid var(--line);border-radius:6px;background:#ffffff;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.sheet-frame > .poster-page{position:absolute;left:0;top:0;transform-origin:0 0}
+.sheet-label{font-size:.85rem;color:var(--muted)}
+#capture{position:absolute;left:-20000px;top:0;width:1123px}
+@media (prefers-reduced-motion:reduce){.fita.flash{animation:none}}
+</style><style>html{scroll-padding-top:calc(68px + env(safe-area-inset-top,0px))!important}
+#molla{position:sticky;top:0;z-index:20;margin-top:calc(-1*env(safe-area-inset-top,0px));padding:calc(5px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 5px max(16px,env(safe-area-inset-left,0px));background:#0b1136;color:#f3f6ff;display:flex;align-items:center;gap:14px;font:16px/1.3 Archivo,"Source Sans 3","Segoe UI",Arial,sans-serif;overflow-x:auto;white-space:nowrap}
+#molla ol{list-style:none;margin:0;padding:0;display:flex}#molla ol,#molla li{flex:none}#molla li{display:flex;align-items:center}#molla li+li::before{content:"›";padding:0 9px;color:#b9c4e6}
+#molla a{color:#4fdcea;padding:10px 0}#molla .e{flex:none;background:#fff04d;color:#14183a;font-weight:700;text-decoration:none;border-radius:22px;padding:10px 16px}#molla .e:hover{background:#fff}#molla [aria-current]{font-weight:700}
+#molla :focus-visible{outline:3px solid #fff04d;outline-offset:2px}header.hero{margin-top:0!important;padding-top:26px}</style>
+
+<div class="wrap">
+  <header>
+    <button type="button" class="om-big" id="om-open" aria-label="Amplia el signe Om" title="Amplia el signe">ॐ</button>
+    <div class="head-text">
+      <div class="eyebrow">De l'Índia vèdica al Zen japonès · c. 1500 aC – 1300 dC</div>
+      <h1>Espiritualitat oriental</h1>
+      <p>Com van viatjar les idees dels Vedes, de Buda, de Confuci i de Lao Tse de l'Índia i la Xina fins al Japó. Toca una barra del gràfic per llegir-ne el detall.</p>
+    </div>
+    <div class="actions">
+      <button class="btn" id="pdf-top" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Descarrega el pòster (PDF)</button>
+      <div class="status" id="status-top" role="status"></div>
+    </div>
+  </header>
+
+  <section class="panel" aria-labelledby="om-h">
+    <div class="eyebrow">Lectura simbòlica del signe</div>
+    <h2 id="om-h">El signe ॐ: cada traç, un estat de consciència</h2>
+    <div class="om-intro">
+      <div class="om-facts">
+        <div><span class="k">Nom</span><span>Om o Aum</span></div>
+        <div><span class="k">Escriptura</span><span>Devanagari: la vocal ओ (o) amb el chandrabindu (mitja lluna i punt), que indica que el so acaba nasal</span></div>
+        <div><span class="k">Tradicions</span><span>Hinduisme, budisme, jainisme i sikhisme</span></div>
+      </div>
+      <div class="om-text">
+        <p>L'Om és la síl·laba sagrada més important de l'hinduisme. Es considera el so primordial de l'univers i el símbol de Brahman, la realitat absoluta. Ja apareix a les Upanishads, i es recita al començament i al final de les pregàries, dels mantres i de la lectura dels Vedes, i també en la meditació.</p>
+        <p>La Mandukya Upanishad el descompon en tres sons, A-U-M, i el silenci que els segueix. Cadascun correspon a un estat de consciència: la vigília, el son amb somnis, el son profund i la consciència pura. La tradició posterior ha llegit aquests mateixos estats en els traços del signe escrit, tal com mostra el quadre següent.</p>
+      </div>
+    </div>
+    <div class="om-grid" id="om-grid"></div>
+    <p class="note">La relació entre cada traç i cada estat és una lectura simbòlica moderna; el text antic la fa amb els sons A-U-M i el silenci.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="tl-h">
+    <h2 id="tl-h">Línia temporal</h2>
+    <div class="legend" id="legend"></div>
+    <div class="chart" id="chart"></div>
+    <p class="note">Dates aproximades, amb marges de segles a l'Antiguitat índia. Els cercles marquen figures clau; el tram fosc del Mahabharata és la Bhagavad Gita.</p>
+  </section>
+
+  <section aria-labelledby="fites-h">
+    <h2 id="fites-h">Fites en detall</h2>
+    <div class="fites" id="fites"></div>
+    <p class="note">Nota terminològica: per al període anterior a l'era comuna es parla de «religió vèdica» o «brahmanisme»; el terme «hinduisme» s'aplica amb propietat a la tradició clàssica posterior.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="pv-h">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+      <div style="display:grid;gap:4px;min-width:0">
+        <h2 id="pv-h">Pòster per imprimir</h2>
+        <p class="muted" style="font-size:.92rem">Dos fulls A4 apaïsats. El PDF surt tal com es veu aquí.</p>
+      </div>
+      <div class="actions">
+        <button class="btn" id="pdf-bottom" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Descarrega el pòster (PDF)</button>
+        <div class="status" id="status-bottom" role="status"></div>
+      </div>
+    </div>
+    <div class="preview">
+      <div class="sheet"><div class="sheet-frame" id="pv1"></div><div class="sheet-label">Full 1 · Signe ॐ i gràfic</div></div>
+      <div class="sheet"><div class="sheet-frame" id="pv2"></div><div class="sheet-label">Full 2 · Línia temporal detallada</div></div>
+    </div>
+  </section>
+</div>
+
+<div id="capture" aria-hidden="true"></div>
+
+<div class="om-overlay" id="om-overlay" role="dialog" aria-modal="true" aria-label="Signe Om ampliat" hidden>
+  <button type="button" class="om-close" id="om-close" aria-label="Tanca">×</button>
+  <div class="om-huge" aria-hidden="true">ॐ</div>
+  <div class="om-cap">Om (ॐ) · Toca la pantalla o prem Esc per tancar</div>
+</div>
+
+<div class="illu-overlay" id="illu-overlay" role="dialog" aria-modal="true" aria-labelledby="illu-title" hidden>
+  <button type="button" class="om-close" id="illu-close" aria-label="Tanca">×</button>
+  <div class="illu-wrap">
+    <div class="illu-big" id="illu-big"></div>
+    <div class="illu-cap">
+      <b id="illu-title"></b>
+      <div class="sub"><i id="illu-dot"></i><span id="illu-sub"></span></div>
+      <div class="what"><p id="illu-img"></p></div>
+      <div class="hint">Toca fora del text o prem Esc per tancar</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(() => {
+const GROUPS = {
+  hindu: { label: "Tradició vèdica i hindú", print: "#b83f8f" },
+  india: { label: "Budisme a l'Índia", print: "#3f5fc4" },
+  xina:  { label: "Budisme a la Xina", print: "#1f8574" },
+  fil:   { label: "Filosofia xinesa", print: "#a33a2c" },
+  japo:  { label: "Zen al Japó", print: "#c27417" }
+};
+const EV = [
+  { id:"vedic", g:"hindu", name:"Període vèdic", range:"1500–500 aC", a:-1500, b:-500, dots:[], note:"Himnes dels Vedes",
+    period:"c. 1500–500 aC", title:"Període vèdic",
+    desc:"Es componen els Vedes. Religió centrada en el ritual del sacrifici i els himnes als déus, dirigida pels brahmans." },
+  { id:"upan", g:"hindu", name:"Primeres Upanishads", range:"800–300 aC", a:-800, b:-300, dots:[], note:"Karma, samsara, Atman i Brahman",
+    period:"c. 800–300 aC", title:"Primeres Upanishads",
+    desc:"Apareixen les idees que després compartiran l'hinduisme i el budisme: el cicle de renaixements (samsara), el karma i la identitat entre l'ànima individual (Atman) i la realitat absoluta (Brahman)." },
+  { id:"buda", g:"india", name:"Buda i budisme primitiu", range:"480–100 aC", a:-480, b:-100, dots:[-460], note:"Siddhartha Gautama",
+    period:"c. 480–400 aC", title:"El despertar de Buda",
+    desc:"Siddhartha Gautama ensenya les Quatre Nobles Veritats. Qüestiona l'autoritat dels Vedes i la superioritat dels brahmans, admet persones de qualsevol casta a la comunitat monàstica i nega un jo permanent (anatta)." },
+  { id:"analectes", g:"fil", name:"Analectes de Confuci", range:"500–200 aC", a:-500, b:-200, dots:[-500], note:"Confuci i els seus deixebles",
+    period:"c. 500–200 aC", title:"Analectes de Confuci",
+    desc:"Recull de diàlegs i dites de Confuci (551–479 aC), compilat pels seus deixebles durant generacions. Proposa una ètica de l'ordre social: la virtut humana (ren), el ritual (li), la pietat filial i el govern pel bon exemple. Serà la base de l'educació i de l'Estat a la Xina imperial." },
+  { id:"tao", g:"fil", name:"Tao Te King", range:"400–250 aC", a:-400, b:-250, dots:[-325], note:"Lao Tse (figura llegendària)",
+    period:"c. 400–250 aC", title:"Tao Te King (Lao Tse)",
+    desc:"Text breu de 81 capítols atribuït a Lao Tse, una figura probablement llegendària. Els manuscrits més antics (Guodian, c. 300 aC) en contenen una part. Parla del Tao, el camí o principi del qual neix tot, i del wu wei, l'acció sense forçar. El taoisme influirà de manera decisiva en el budisme Chan." },
+  { id:"maha", g:"hindu", name:"Mahabharata", range:"400 aC – 400 dC", a:-400, b:400, dots:[], sub:[-200,200], note:"Tram fosc: Bhagavad Gita",
+    period:"c. 400 aC – 400 dC", title:"Mahabharata",
+    desc:"Es compon la gran epopeia índia. Inclou la Bhagavad Gita (c. 200 aC – 200 dC), on Krishna exposa de manera sistemàtica diversos camins del ioga: l'acció desinteressada (karma), la devoció (bhakti) i el coneixement (jñana). El terme ioga ja apareixia abans, a la Katha Upanishad." },
+  { id:"mahayana", g:"india", name:"Budisme Mahayana", range:"100 aC – 300 dC", a:-100, b:300, dots:[150], note:"Nagarjuna",
+    period:"c. 100 aC – 300 dC", title:"Budisme Mahayana",
+    desc:"Sorgeixen l'ideal del bodhisattva i els sutres de la Perfecció de la Saviesa. Nagarjuna (c. 150 dC) formula la filosofia de la vacuïtat (sunyata), base doctrinal del Chan i del Zen." },
+  { id:"xina", g:"xina", name:"Arribada a la Xina", range:"s. I–V dC", a:50, b:500, dots:[148], note:"An Shigao",
+    period:"s. I – II dC", title:"El budisme arriba a la Xina",
+    desc:"Monjos i mercaders el porten per la Ruta de la Seda. Des del segle II es tradueixen al xinès textos de meditació (dhyana), per exemple els d'An Shigao." },
+  { id:"ioga", g:"hindu", name:"Ioga Sutres", range:"325–425 dC", a:325, b:425, dots:[375], note:"Patañjali",
+    period:"c. 325–425 dC", title:"Ioga Sutres de Patañjali",
+    desc:"Patañjali sistematitza el ioga clàssic en uns 195 aforismes i el camí dels vuit membres (ashtanga, diferent de l'estil modern del mateix nom). Adopta vocabulari de meditació desenvolupat per escoles budistes." },
+  { id:"chan", g:"xina", name:"Escola Chan", range:"500–900 dC", a:500, b:900, dots:[500,676], note:"Bodhidharma · Huineng", left:true,
+    period:"c. 500 – 900 dC", title:"Bodhidharma i l'escola Chan",
+    desc:"La tradició atribueix a Bodhidharma, figura mig llegendària, l'origen del Chan. L'escola pren forma pròpia durant la dinastia Tang amb Huineng (638–713), en diàleg amb el taoisme: il·luminació sobtada i meditació directa." },
+  { id:"zen", g:"japo", name:"Zen al Japó", range:"des del 1191 dC", a:1191, b:1300, dots:[1191,1227], note:"Eisai · Dōgen", left:true,
+    period:"1191 – 1253 dC", title:"El Zen arriba al Japó",
+    desc:"Eisai introdueix el Zen Rinzai (1191), que treballa amb koans. Dōgen funda el Sōtō (1227), centrat en el zazen pur (shikantaza). Totes dues escoles conserven el ritual, el cant de sutres i les imatges." }
+];
+const OM = [
+  { part:"lower", name:"Corba inferior gran", state:"Vigília · Vaishvanara",
+    short:"La ment desperta, abocada al món a través dels sentits.",
+    long:"La ment desperta, conscient del món exterior a través dels sentits. És l'estat en què passem la major part del dia." },
+  { part:"right", name:"Corba central (dreta)", state:"Son amb somnis · Taijasa",
+    short:"La ment girada cap endins: imaginació i desitjos.",
+    long:"La ment dirigida cap a l'interior: el món de la imaginació, dels somnis i dels desitjos." },
+  { part:"upper", name:"Corba superior", state:"Son profund · Prajna",
+    short:"Sense desitjos ni somnis: una calma inconscient.",
+    long:"Estat inconscient però en pau. No hi ha desitjos ni somnis; és l'avantsala de la calma absoluta." },
+  { part:"cres", name:"Mitja lluna", state:"Vel del món · Maya",
+    short:"La il·lusió o l'ego que separa els tres estats del punt.",
+    long:"La il·lusió o l'ego que separa els tres estats inferiors de la consciència pura. En meditar, es «travessa» aquest vel." },
+  { part:"dot", name:"Punt (bindu)", state:"Consciència pura · Turiya",
+    short:"L'alliberament (moksha): pau suprema i il·luminació.",
+    long:"L'estat absolut d'alliberament (moksha): la pau suprema, la il·luminació i la connexió directa amb allò diví." }
+];
+
+/* Contorns del glif ॐ (tipografia Tiro Devanagari Sanskrit) */
+const P_BODY = "M801 138Q780 138 755 146Q730 155 703 180Q676 205 648 252Q631 237 611 228Q591 218 565 218Q543 218 520 226Q496 234 479 245L475 243Q486 212 486 184Q486 140 464 104Q443 69 406 49Q368 29 320 29Q254 29 204 64Q155 99 116 156Q76 214 40 283L78 305Q96 272 116 237Q137 202 162 171Q187 140 218 121Q249 102 287 102Q321 102 350 118Q379 134 398 162Q416 190 416 226Q416 269 392 289Q367 309 334 309Q306 309 276 298Q246 286 223 275L180 348Q207 363 240 375Q272 387 306 387Q310 387 315 387Q342 406 356 432Q370 457 370 483Q370 511 353 530Q336 548 301 548Q271 548 228 534Q184 521 143 495L99 570Q143 596 188 608Q232 620 265 620Q312 620 344 600Q377 579 397 547Q417 515 426 482Q436 449 436 423Q436 408 431 388Q426 369 407 348Q429 321 456 303Q483 285 517 285Q552 285 577 304Q602 322 623 349Q644 376 666 402Q687 429 714 448Q742 466 782 466Q824 466 862 444Q899 421 922 382Q946 342 946 290Q946 244 926 210Q907 176 874 157Q842 138 801 138ZM678 286Q695 246 724 229Q752 212 774 212Q797 212 822 226Q848 240 866 267Q884 294 884 331Q884 363 866 384Q849 405 815 405Q783 405 760 386Q737 368 718 340Q698 313 678 286Z";
+const P_CRES = "M384 732 418 750Q453 685 489 658Q525 632 558 632Q592 632 618 652Q644 673 662 703Q681 733 691 760L760 707Q732 631 684 599Q635 567 584 567Q517 567 468 612Q418 658 384 732Z";
+const P_DOT = "M555 825 620 760 555 697 491 760Z";
+const CLIPS = {
+  lower: '<rect x="0" y="0" width="490" height="240"/><rect x="0" y="240" width="430" height="135"/>',
+  right: '<rect x="490" y="0" width="510" height="660"/><rect x="430" y="240" width="60" height="420"/>',
+  upper: '<rect x="0" y="375" width="430" height="300"/>'
+};
+let uid = 0;
+function omIcon(part, hi, ghost, w, h) {
+  const id = "omclip" + (++uid);
+  let top;
+  if (CLIPS[part]) top = `<clipPath id="${id}">${CLIPS[part]}</clipPath><path d="${P_BODY}" clip-path="url(#${id})" style="fill:${hi}"/>`;
+  else top = `<path d="${part === "cres" ? P_CRES : P_DOT}" style="fill:${hi}"/>`;
+  return `<svg aria-hidden="true" viewBox="0 30 1000 850" width="${w}" height="${h}" style="width:${w}px;height:${h}px;flex:none"><g transform="translate(0,880) scale(1,-1)" fill-rule="evenodd"><g style="fill:${ghost}"><path d="${P_BODY}"/><path d="${P_CRES}"/><path d="${P_DOT}"/></g>${top}</g></svg>`;
+}
+
+/* ---------- Vista web ---------- */
+document.getElementById("om-grid").innerHTML = OM.map(o => `
+  <div class="om-card">${omIcon(o.part, "var(--hindu)", "var(--ghost)", 84, 72)}
+    <h3>${o.name}</h3><div class="state">${o.state}</div><p>${o.long}</p></div>`).join("");
+
+/* Il·lustracions originals de cada període (120×90) */
+const INK = "var(--muted)", SOFT = "var(--grid)", PAPER = "var(--panel)";
+const ILLU = {
+  vedic: c => `<path d="M60 14C71 30 80 40 74 56C71 63 65 66 60 66C53 66 46 61 46 52C46 43 53 38 55 27C58 36 62 39 62 45C66 39 65 29 60 14Z" style="fill:${c}"/><path d="M60 40C64 47 67 52 64 59C62 62 58 62 56 60C53 57 54 51 57 47C58 50 60 51 60 40Z" style="fill:${PAPER}" opacity=".7"/><rect x="26" y="64" width="68" height="20" rx="2" style="fill:${SOFT};stroke:${INK}" stroke-width="1.5"/><path d="M26 74H94M43 64V74M60 74V84M77 64V74" style="stroke:${INK}" stroke-width="1.5" fill="none"/>`,
+  upan: c => [22, 40, 58].map(y => `<rect x="12" y="${y}" width="96" height="14" rx="7" style="fill:${SOFT};stroke:${c}" stroke-width="1.5"/><path d="M48 ${y + 5}H100M48 ${y + 9}H92M20 ${y + 5}H32M20 ${y + 9}H30" style="stroke:${INK}" stroke-width="1.2" stroke-dasharray="5 3" fill="none"/><circle cx="40" cy="${y + 7}" r="2.4" style="fill:${PAPER};stroke:${INK}"/>`).join("") + `<path d="M40 14V82" style="stroke:${c}" stroke-width="2"/>`,
+  buda: c => { let s = `<circle cx="60" cy="45" r="28" style="fill:none;stroke:${c}" stroke-width="5"/><circle cx="60" cy="45" r="7" style="fill:${c}"/>`; for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, ca = Math.cos(a), sa = Math.sin(a); s += `<line x1="${60 + 7 * ca}" y1="${45 + 7 * sa}" x2="${60 + 27 * ca}" y2="${45 + 27 * sa}" style="stroke:${c}" stroke-width="3"/><circle cx="${60 + 34 * ca}" cy="${45 + 34 * sa}" r="3.4" style="fill:${c}"/>`; } return s; },
+  analectes: c => { let s = ""; for (let k = 0; k < 9; k++) { const x = 16 + k * 10; s += `<rect x="${x}" y="14" width="8" height="62" rx="2" style="fill:${SOFT};stroke:${INK}" stroke-width="1"/><path d="M${x + 2} 36h4M${x + 2} 42h4M${x + 4} 46v4M${x + 2} 54h4" style="stroke:${INK}" stroke-width="1.2"/>`; } return s + `<path d="M12 26Q60 22 108 26M12 66Q60 62 108 66" style="stroke:${c};fill:none" stroke-width="2.6"/>`; },
+  tao: c => `<circle cx="60" cy="45" r="30" style="fill:${PAPER};stroke:${c}" stroke-width="2.5"/><path d="M60 15A30 30 0 0 1 60 75A15 15 0 0 1 60 45A15 15 0 0 0 60 15Z" style="fill:${c}"/><circle cx="60" cy="30" r="4.5" style="fill:${c}"/><circle cx="60" cy="60" r="4.5" style="fill:${PAPER}"/>`,
+  maha: c => `<path d="M42 10Q84 45 42 80" style="fill:none;stroke:${c}" stroke-width="5" stroke-linecap="round"/><path d="M42 10V80" style="stroke:${INK}" stroke-width="1.5"/><path d="M24 45H100" style="stroke:${INK}" stroke-width="2.5"/><path d="M104 45L92 38L95 45L92 52Z" style="fill:${INK}"/><path d="M24 45L17 38M24 45L17 52M30 45L23 38M30 45L23 52" style="stroke:${c}" stroke-width="2.2" stroke-linecap="round"/>`,
+  mahayana: c => `<path d="M60 86C58 76 52 70 42 64C26 54 20 38 28 26C36 14 52 14 60 24C68 14 84 14 92 26C100 38 94 54 78 64C68 70 62 76 60 86Z" style="fill:${c}"/><path d="M60 24V84M60 38L44 30M60 38L76 30M60 50L38 44M60 50L82 44M60 62L46 58M60 62L74 58" style="stroke:${PAPER};fill:none" stroke-width="1.6" stroke-linecap="round"/>`,
+  xina: c => `<circle cx="94" cy="22" r="9" style="fill:${c}" opacity=".5"/><path d="M0 66Q30 50 60 62T120 58V90H0Z" style="fill:${SOFT}"/><path d="M0 78Q40 64 80 76T120 74V90H0Z" style="fill:${c}" opacity=".35"/><path d="M8 86C30 76 40 70 58 70S92 62 112 54" style="fill:none;stroke:${c}" stroke-width="2.6" stroke-dasharray="4 4" stroke-linecap="round"/><path d="M36 58h14M38 58v-6h10v6M43 52v-4" style="fill:none;stroke:${INK}" stroke-width="1.6" stroke-linecap="round"/>`,
+  ioga: c => `${[[-70, .45], [70, .45], [-35, .7], [35, .7], [0, 1]].map(([r, o]) => `<path d="M60 20C70 36 70 54 60 66C50 54 50 36 60 20Z" transform="rotate(${r} 60 66)" style="fill:${c}" opacity="${o}"/>`).join("")}<path d="M18 72Q39 66 60 72T102 72" style="fill:none;stroke:${c}" stroke-width="2"/><path d="M30 80Q45 76 60 80T90 80" style="fill:none;stroke:${c}" stroke-width="1.5" opacity=".6"/>`,
+  chan: c => `<path d="M74 20.8A28 28 0 1 1 57.6 17.1" style="fill:none;stroke:${c}" stroke-width="9" stroke-linecap="round"/><path d="M71 17.5A30 30 0 1 1 52 16.5" style="fill:none;stroke:${c}" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>`,
+  zen: c => { let s = `<rect x="6" y="8" width="108" height="74" rx="4" style="fill:${SOFT}"/>`; for (let y = 16; y <= 76; y += 7) s += `<path d="M10 ${y}H110" style="stroke:${INK}" stroke-width="1" opacity=".35"/>`; [[42, 52, 12, 8], [86, 34, 8, 6]].forEach(([x, y, rx, ry]) => { s += `<ellipse cx="${x}" cy="${y}" rx="${rx + 14}" ry="${ry + 11}" style="fill:${SOFT};stroke:${INK}" stroke-width="1" stroke-opacity=".4"/><ellipse cx="${x}" cy="${y}" rx="${rx + 7}" ry="${ry + 5.5}" style="fill:${SOFT};stroke:${INK}" stroke-width="1" stroke-opacity=".4"/><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" style="fill:${c}"/>`; }); return s; }
+};
+const ILLU_TXT = {
+  vedic: "L'altar del foc (agni). Els rituals vèdics giraven al voltant del sacrifici al foc, on es feien ofrenes als déus mentre es recitaven els himnes.",
+  upan: "Un manuscrit de fulles de palmera. Durant segles els textos es van transmetre de memòria; més tard es van copiar en fulles de palmera lligades amb un cordill.",
+  buda: "La roda del Dharma (dharmachakra). Els seus vuit radis representen el Noble Camí Òctuple i recorden el primer sermó de Buda, quan va «posar en marxa la roda» de l'ensenyament.",
+  analectes: "Un llibre de canyes de bambú. A la Xina antiga s'escrivia en tires de bambú lligades amb cordills, i així es van copiar les primeres versions de les Analectes.",
+  tao: "El yin i el yang (taijitu): dues forces oposades i complementàries que es generen l'una a l'altra. Cadascuna conté la llavor de l'altra, com mostren els punts de color contrari.",
+  maha: "L'arc i la fletxa d'Arjuna. A la Bhagavad Gita, el guerrer Arjuna dubta abans de la batalla i Krishna, el seu conductor de carro, li explica els camins del ioga.",
+  mahayana: "La fulla de l'arbre Bodhi (Ficus religiosa). Sota aquest arbre Buda va assolir el despertar, i la seva fulla en forma de cor és un símbol de la il·luminació.",
+  xina: "La Ruta de la Seda. Caravanes de mercaders i monjos van portar el budisme de l'Índia i l'Àsia central fins a la Xina; a l'horitzó, un petit temple.",
+  ioga: "La flor de lotus. Neix al fang i floreix neta per sobre de l'aigua: simbolitza la ment que s'eleva per sobre de les impureses i dona nom a la postura de meditació.",
+  chan: "L'ensō, el cercle pintat d'un sol traç de pinzell. Representa la il·luminació, el buit i la ment present en el moment de pintar-lo.",
+  zen: "Un jardí de pedres zen (karesansui). La sorra rasclada evoca l'aigua i les pedres, illes o muntanyes; és un espai pensat per a la contemplació."
+};
+function illuSvg(e) {
+  return `<svg viewBox="0 0 120 90" role="img" aria-label="Il·lustració: ${e.title}"><rect width="120" height="90" style="fill:var(--bg)"/>${ILLU[e.id](`var(--${e.g})`)}</svg>`;
+}
+const active = new Set(Object.keys(GROUPS));
+const legend = document.getElementById("legend");
+function renderLegend() {
+  legend.innerHTML = Object.entries(GROUPS).map(([k, g]) =>
+    `<button type="button" class="chip" data-g="${k}" aria-pressed="${active.has(k)}"><i style="background:var(--${k})"></i>${g.label}</button>`).join("") +
+    (active.size < 5 ? `<button type="button" class="chip reset" data-g="*">Mostra-ho tot</button>` : "");
+}
+legend.addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  const g = b.dataset.g;
+  if (g === "*") Object.keys(GROUPS).forEach(k => active.add(k));
+  else if (active.size === 5) { active.clear(); active.add(g); }
+  else if (active.has(g)) { active.delete(g); if (!active.size) Object.keys(GROUPS).forEach(k => active.add(k)); }
+  else active.add(g);
+  renderLegend(); renderChart(); renderFites();
+});
+
+const MIN = -1600, MAX = 1400;
+function renderChart() {
+  const L = 250, PW = 740, rowH = 36, top = 8, W = L + PW + 20;
+  const H = top + EV.length * rowH + 34;
+  const x = v => L + (v - MIN) / (MAX - MIN) * PW;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Línia temporal de l'espiritualitat oriental">`;
+  for (let v = MIN; v <= 1200; v += 400) {
+    const X = x(v);
+    s += `<line x1="${X}" x2="${X}" y1="0" y2="${H - 28}" style="stroke:${v === 0 ? "var(--axis)" : "var(--grid)"}" stroke-width="${v === 0 ? 1.5 : 1}" ${v === 0 ? "" : 'stroke-dasharray="3 4"'}/>`;
+    s += `<text x="${X}" y="${H - 10}" text-anchor="middle" font-size="12" style="fill:var(--muted)">${v < 0 ? -v + " aC" : v === 0 ? "0" : v + " dC"}</text>`;
+  }
+  EV.forEach((e, i) => {
+    const y = top + i * rowH, cy = y + rowH / 2, on = active.has(e.g);
+    const x1 = x(e.a), x2 = x(e.b);
+    s += `<g class="row-hit" data-id="${e.id}" tabindex="0" role="button" aria-label="${e.title}, ${e.period}" style="opacity:${on ? 1 : 0.18}">`;
+    s += `<rect class="hit-bg" x="0" y="${y + 1}" width="${W}" height="${rowH - 2}" rx="6" style="fill:transparent"/>`;
+    s += `<text x="8" y="${cy + 5}" font-size="14" font-weight="600" style="fill:var(--fg)">${e.name}</text>`;
+    s += `<text x="${L - 12}" y="${cy + 4}" font-size="12" text-anchor="end" style="fill:var(--muted)">${e.range}</text>`;
+    s += `<rect x="${x1}" y="${cy - 6}" width="${Math.max(x2 - x1, 10)}" height="12" rx="6" style="fill:var(--${e.g})"/>`;
+    if (e.sub) s += `<rect x="${x(e.sub[0])}" y="${cy - 6}" width="${x(e.sub[1]) - x(e.sub[0])}" height="12" style="fill:var(--hindu-dk)"/>`;
+    e.dots.forEach(d => {
+      const cx = Math.min(Math.max(x(d), x1 + 5), x2 - 5);
+      s += `<circle cx="${cx}" cy="${cy}" r="4.2" style="fill:var(--dot);stroke:var(--${e.g})" stroke-width="2.4"/>`;
+    });
+    s += e.left
+      ? `<text x="${x1 - 8}" y="${cy + 4}" text-anchor="end" font-size="12" style="fill:var(--muted)">${e.note}</text>`
+      : `<text x="${x2 + 8}" y="${cy + 4}" font-size="12" style="fill:var(--muted)">${e.note}</text>`;
+    s += `</g>`;
+  });
+  s += `</svg>`;
+  document.getElementById("chart").innerHTML = s;
+}
+function goTo(id) {
+  const el = document.getElementById("fita-" + id); if (!el) return;
+  el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+}
+const chartEl = document.getElementById("chart");
+chartEl.addEventListener("click", e => { const g = e.target.closest(".row-hit"); if (g) goTo(g.dataset.id); });
+chartEl.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.closest(".row-hit")) { e.preventDefault(); goTo(e.target.closest(".row-hit").dataset.id); } });
+
+function renderFites() {
+  document.getElementById("fites").innerHTML = EV.filter(e => active.has(e.g)).map(e => `
+    <article class="fita" id="fita-${e.id}">
+      <div class="when"><i style="background:var(--${e.g})"></i><span>${e.period}</span></div>
+      <div class="body"><button type="button" class="thumb" data-illu="${e.id}" aria-label="Amplia la imatge: ${e.title}">${illuSvg(e)}</button><div class="txt"><h3>${e.title}</h3><p>${e.desc}</p><div class="tag">${GROUPS[e.g].label}</div></div></div>
+    </article>`).join("");
+}
+renderLegend(); renderChart(); renderFites();
+
+/* ---------- Pòster (fulls A4 apaïsats, sempre clars) ---------- */
+const C = { ink:"#1d1c22", muted:"#5b5966", note:"#4a4855", line:"#d6d4dc", grid:"#e2e0e7", axis:"#8f8d99", ghost:"#ecd3e3", hdk:"#7a265e" };
+const px = v => (v + 1600) * 0.265;
+function posterPage1() {
+  const omCards = OM.map(o => `<div style="display:flex;align-items:flex-start;gap:7px;border-top:2px solid #b83f8f;padding-top:6px">${omIcon(o.part, "#b83f8f", C.ghost, 48, 41)}<div style="display:flex;flex-direction:column;gap:1px;min-width:0"><div style="font-weight:600;font-size:12px">${o.name}</div><div style="color:${C.hdk};font-weight:600">${o.state}</div><div>${o.short}</div></div></div>`).join("");
+  const legendHtml = Object.values(GROUPS).map(g => `<div style="display:flex;align-items:center;gap:7px"><div style="width:22px;height:10px;border-radius:5px;background:${g.print}"></div>${g.label}</div>`).join("") +
+    `<div style="display:flex;align-items:center;gap:7px"><div style="width:10px;height:10px;border-radius:50%;background:#fff;border:2.5px solid ${C.ink};box-sizing:border-box"></div>Figura clau</div>`;
+  const grid = [0,106,212,318,424,530,636,742].map(l => `<div style="position:absolute;left:${l}px;top:0;bottom:0;border-left:${l === 424 ? "1.5px solid " + C.axis : "1px dashed " + C.grid}"></div>`).join("");
+  const rows = EV.map(e => {
+    const col = GROUPS[e.g].print, x1 = px(e.a), x2 = px(e.b);
+    let r = `<div style="position:absolute;left:${x1}px;top:13px;width:${Math.max(x2 - x1, 10)}px;height:12px;border-radius:6px;background:${col}"></div>`;
+    if (e.sub) r += `<div style="position:absolute;left:${px(e.sub[0])}px;top:13px;width:${px(e.sub[1]) - px(e.sub[0])}px;height:12px;background:${C.hdk}"></div>`;
+    e.dots.forEach(d => { const l = Math.min(Math.max(px(d) - 5, x1), x2 - 10); r += `<div style="position:absolute;left:${l}px;top:14px;width:10px;height:10px;border-radius:50%;background:#fff;border:2.5px solid ${col};box-sizing:border-box"></div>`; });
+    r += e.left
+      ? `<div style="position:absolute;right:${795 - x1 + 8}px;top:10.5px;font-size:12px;color:${C.note};white-space:nowrap">${e.note}</div>`
+      : `<div style="position:absolute;left:${x2 + 8}px;top:10.5px;font-size:12px;color:${C.note};white-space:nowrap">${e.note}</div>`;
+    return `<div style="display:flex;align-items:center;gap:12px;height:38px"><div style="width:220px;flex:none;display:flex;align-items:baseline;justify-content:space-between;gap:8px"><div style="font-size:13.5px;font-weight:600">${e.name}</div><div style="font-size:12px;color:${C.muted};white-space:nowrap">${e.range}</div></div><div style="position:relative;width:795px;height:38px;flex:none">${r}</div></div>`;
+  }).join("");
+  const ticks = [[0,"1600 aC"],[106,"1200 aC"],[212,"800 aC"],[318,"400 aC"],[424,"0"],[530,"400 dC"],[636,"800 dC"],[742,"1200 dC"]]
+    .map(([l, t], i) => `<div style="position:absolute;left:${l}px;top:4px;${i ? "transform:translateX(-50%);" : ""}">${t}</div>`).join("");
+  return `<div class="poster-page" style="width:1123px;height:794px;box-sizing:border-box;padding:48px;background:#fff;color:${C.ink};font-family:'Source Sans 3','Segoe UI',sans-serif;display:flex;flex-direction:column;gap:14px;overflow:hidden;line-height:1.3">
+    <div style="display:flex;align-items:center;gap:24px">
+      <div style="font-family:'Tiro Devanagari Sanskrit','Noto Serif Devanagari',serif;font-size:86px;line-height:1;color:#b83f8f;flex:none">ॐ</div>
+      <div style="display:flex;flex-direction:column;gap:6px;min-width:0;flex:1">
+        <div style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:${C.muted}">Lectura simbòlica del signe: cada traç, un estat de consciència</div>
+        <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:14px;font-size:11.5px;line-height:1.32">${omCards}</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px">${legendHtml}</div>
+      <div style="font-size:11.5px;line-height:1.35;color:${C.muted}">Dates aproximades, amb marges de segles a l'Antiguitat índia. Abans de l'era comuna es parla de «religió vèdica» o «brahmanisme».</div>
+    </div>
+    <div style="position:relative;display:flex;flex-direction:column;border-top:1px solid ${C.line};border-bottom:1px solid ${C.line};padding-block:6px">
+      <div style="position:absolute;left:232px;top:0;width:795px;height:100%">${grid}</div>
+      ${rows}
+      <div style="position:relative;height:20px;margin-left:232px;width:795px;font-size:11.5px;color:${C.muted};white-space:nowrap">${ticks}</div>
+    </div>
+    <div style="margin-top:auto;font-size:11.5px;color:${C.muted};text-align:right">Continua al full 2: línia temporal detallada →</div>
+  </div>`;
+}
+function posterPage2() {
+  const td = "border-bottom:1px solid " + C.line + ";vertical-align:top;";
+  const rows = EV.map(e => `<tr>
+    <td style="padding:5px 12px 5px 0;${td}white-space:nowrap;font-weight:600"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${GROUPS[e.g].print};margin-right:7px"></span>${e.period}</td>
+    <td style="padding:5px 12px 5px 0;${td}font-weight:600">${e.title}</td>
+    <td style="padding:5px 0;${td}">${e.desc}</td></tr>`).join("");
+  const th = `text-align:left;border-bottom:1.5px solid ${C.ink};font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:${C.note};`;
+  return `<div class="poster-page" style="width:1123px;height:794px;box-sizing:border-box;padding:48px;background:#fff;color:${C.ink};font-family:'Source Sans 3','Segoe UI',sans-serif;display:flex;flex-direction:column;gap:14px;overflow:hidden">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:16px">
+      <div style="font-size:24px;font-weight:600;letter-spacing:.01em">Línia temporal detallada</div>
+      <div style="font-family:'Tiro Devanagari Sanskrit','Noto Serif Devanagari',serif;font-size:34px;line-height:1;color:#b83f8f">ॐ</div>
+    </div>
+    <table style="border-collapse:collapse;width:100%;font-size:12px;line-height:1.35">
+      <thead><tr><th style="${th}padding:0 12px 6px 0;width:150px">Període</th><th style="${th}padding:0 12px 6px 0;width:190px">Fita</th><th style="${th}padding:0 0 6px 0">Descripció i impacte</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <div style="margin-top:auto;font-size:11.5px;line-height:1.4;color:${C.muted}">Nota terminològica: per al període anterior a l'era comuna es parla de «religió vèdica» o «brahmanisme»; el terme «hinduisme» s'aplica amb propietat a la tradició clàssica posterior.</div>
+  </div>`;
+}
+const PAGES = [posterPage1(), posterPage2()];
+document.getElementById("capture").innerHTML = PAGES.join("");
+["pv1", "pv2"].forEach((id, i) => { document.getElementById(id).innerHTML = PAGES[i].replace(/omclip(\d+)/g, "pvclip$1"); });
+function fitPreviews() {
+  document.querySelectorAll(".sheet-frame").forEach(f => {
+    const p = f.firstElementChild; if (p) p.style.transform = `scale(${f.clientWidth / 1123})`;
+  });
+}
+fitPreviews();
+if (window.ResizeObserver) new ResizeObserver(fitPreviews).observe(document.querySelector(".preview"));
+else addEventListener("resize", fitPreviews);
+
+/* ---------- PDF ---------- */
+let busy = false;
+function say(t) { document.getElementById("status-top").textContent = t; document.getElementById("status-bottom").textContent = t; }
+async function buildPdf() {
+  if (!window.html2canvas || !window.jspdf) throw Object.assign(new Error("lib"), { code: "lib" });
+  if (document.fonts && document.fonts.ready) await document.fonts.ready;
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4", compress: true });
+  const pages = document.querySelectorAll("#capture .poster-page");
+  for (let i = 0; i < pages.length; i++) {
+    const canvas = await html2canvas(pages[i], { scale: 2.5, backgroundColor: "#ffffff", logging: false, scrollX: 0, scrollY: -window.scrollY, windowWidth: 1400 });
+    if (i) pdf.addPage();
+    pdf.addImage(canvas.toDataURL("image/jpeg", 0.93), "JPEG", 0, 0, 297, 210);
+  }
+  pdf.setProperties({ title: "Espiritualitat oriental", subject: "Pòster: línia temporal i signe Om" });
+  return pdf.output("blob");
+}
+async function onPdf() {
+  if (busy) return; busy = true;
+  const btns = [document.getElementById("pdf-top"), document.getElementById("pdf-bottom")];
+  btns.forEach(b => b.disabled = true); say("Generant el PDF…");
+  const filename = "Espiritualitat-oriental-poster.pdf";
+  try {
+    const blob = await buildPdf();
+    if (window.claude && typeof window.claude.use === "function") {
+      const dl = await window.claude.use("downloads");
+      if (!dl) { say("La descàrrega no està disponible en aquesta vista."); return; }
+      try {
+        await dl.save({ filename, data: blob });
+        say("PDF desat.");
+      } catch (err) {
+        const c = err && err.code;
+        say(c === "declined" ? "Descàrrega cancel·lada." : c === "rate_limited" ? "Ja hi ha una descàrrega oberta. Torna-ho a provar d'aquí a un moment." : "No s'ha pogut desar el PDF en aquesta vista.");
+      }
+    } else {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      say("PDF generat.");
+    }
+  } catch (err) {
+    say(err && err.code === "lib" ? "No s'han pogut carregar les eines per crear el PDF. Comprova la connexió i torna-ho a provar." : "No s'ha pogut generar el PDF. Torna-ho a provar.");
+  } finally {
+    busy = false; btns.forEach(b => b.disabled = false);
+  }
+}
+document.getElementById("pdf-top").addEventListener("click", onPdf);
+document.getElementById("pdf-bottom").addEventListener("click", onPdf);
+/* ---------- ॐ ampliat ---------- */
+const omOpen = document.getElementById("om-open"), omOv = document.getElementById("om-overlay"), omClose = document.getElementById("om-close");
+let prevOverflow = "";
+function openOm() { omOv.hidden = false; prevOverflow = document.body.style.overflow; document.body.style.overflow = "hidden"; omClose.focus(); }
+function closeOm() { if (omOv.hidden) return; omOv.hidden = true; document.body.style.overflow = prevOverflow; omOpen.focus(); }
+omOpen.addEventListener("click", openOm);
+omOv.addEventListener("click", closeOm);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeOm(); });
+/* ---------- Il·lustracions ampliades ---------- */
+const ilOv = document.getElementById("illu-overlay"), ilClose = document.getElementById("illu-close");
+let ilReturn = null;
+function openIllu(id, from) {
+  const e = EV.find(x => x.id === id); if (!e) return;
+  document.getElementById("illu-big").innerHTML = illuSvg(e);
+  document.getElementById("illu-title").textContent = e.title;
+  document.getElementById("illu-sub").textContent = e.period + " · " + GROUPS[e.g].label;
+  document.getElementById("illu-dot").style.background = `var(--${e.g})`;
+  document.getElementById("illu-img").textContent = ILLU_TXT[e.id] || "";
+  ilOv.scrollTop = 0;
+  ilReturn = from; ilOv.hidden = false; prevOverflow = document.body.style.overflow; document.body.style.overflow = "hidden"; ilClose.focus();
+}
+function closeIllu() { if (ilOv.hidden) return; ilOv.hidden = true; document.body.style.overflow = prevOverflow; if (ilReturn) ilReturn.focus(); }
+document.getElementById("fites").addEventListener("click", ev => { const b = ev.target.closest(".thumb"); if (b) openIllu(b.dataset.illu, b); });
+ilOv.addEventListener("click", ev => { if (ev.target.closest(".illu-cap")) return; closeIllu(); });
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") closeIllu(); });
+window.__buildPdf = buildPdf;
+})();
+</script>
+
+</body></html>

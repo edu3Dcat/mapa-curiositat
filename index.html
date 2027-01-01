@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}</style>
+<title>El mapa de la curiositat</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Mapa interactiu en català del coneixement humà i de les relacions entre disciplines, sobre un cel estrellat. Cada nom i cada icona obre la finestra del seu tema, amb imatges que porten a pàgines com la dinastia catalana, l'espiritualitat oriental o les ordes religioses i croades. Inclou molla de pa per tornar enrere i una biblioteca amb tots els continguts.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700&family=Montserrat:wght@500&display=swap">
+<style>
+:root{color-scheme:dark;--nit:#0b1136;--nit2:#16265a;--groc:#fff04d;--cel:#4fdcea;--blau:#4a90e8;--coral:#e8604c;--verd:#12a34a;--ink:#f3f6ff;--suau:#b9c4e6}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--nit);color:var(--ink);font:17px/1.55 Archivo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul{margin:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--groc);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* mapa */
+#stage{position:relative;overflow:hidden;min-height:100vh;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);background:linear-gradient(#0a1038,#14255e 35%,#1f5278 68%,#2f7590);display:grid;align-items:center}
+#sc{overflow:visible}
+#map{display:block;margin:0 auto;width:min(100%,1320px,calc(100vh*1.342));min-width:720px;overflow:visible}
+#map text{font-family:Archivo,Arial,sans-serif;font-weight:700;font-size:16px;text-anchor:middle}
+.t{cursor:pointer;fill:var(--cel);color:var(--cel)}.t.n{fill:var(--groc);color:var(--groc)}
+.t:hover,.t:focus-visible{fill:#fff;color:#fff;outline:none}.t:focus-visible .hit{stroke:#fff;stroke-width:2}
+.hit{fill:#fff;fill-opacity:0}.st{fill:var(--groc)}.t:hover .st{fill:#fff}
+#bib{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--verd);color:#fff;font-weight:700;font-size:1.15rem;text-decoration:none;padding:11px 20px;border-radius:10px}
+#bib:hover{background:#0d8a3d}
+#clau{position:absolute;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));font-size:.95rem;color:var(--suau);display:flex;gap:8px;align-items:center}
+@media(max-width:760px){#stage{align-content:center}#sc{overflow-x:auto;overflow-y:hidden;padding-bottom:70px}#map{width:860px;min-width:860px}#clau{bottom:calc(74px + env(safe-area-inset-bottom,0px))}#bib{left:16px;text-align:center}}
+/* finestra */
+#fin{min-height:100vh;background:linear-gradient(#0b1136,#16306a);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-block:14px 64px}
+#fin>div{max-width:1120px;margin:0 auto;display:grid;gap:26px}
+.mp{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
+.mp ol{list-style:none;padding:0;display:flex;flex-wrap:wrap}.mp li{display:flex;align-items:center}
+.mp li+li::before{content:"›";padding:0 9px;color:var(--suau)}
+.mp li a{color:var(--cel);padding:10px 0}.mp [aria-current]{font-weight:700}
+.bk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:var(--groc);color:#14183a;font-weight:700;text-decoration:none}.bk:hover{background:#fff}
+#fin h1{font:400 clamp(2.4rem,6vw,4rem)/1.05 Anton,Impact,sans-serif;color:var(--groc);text-wrap:balance;outline:none}
+.ld{font-size:1.15rem;color:var(--suau);max-width:62ch;margin-top:10px}
+h2{font-size:1.25rem;line-height:1.25;margin-bottom:12px}
+.ob{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px}
+.ob a{text-decoration:none;display:grid;gap:5px;align-content:start}
+.ob img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;margin-bottom:8px;outline:0 solid var(--groc);transition:outline-width .12s}
+.ob a:hover img{outline-width:4px}.ob b{font-size:1.3rem;line-height:1.2}.ob a:hover b{color:var(--groc)}.ob span{color:var(--suau)}
+.bu{color:var(--suau);border:2px dashed #4a5c96;border-radius:12px;padding:26px 22px;max-width:62ch}
+.lk{display:flex;flex-wrap:wrap;gap:10px}.lk a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px;border-radius:22px;border:2px solid var(--cel);color:var(--cel);font-weight:600;text-decoration:none}
+.lk a.n{border-color:var(--groc);color:var(--groc)}.lk a:hover{background:#fff;border-color:#fff;color:#14183a}.lk svg{flex:none}
+@media(prefers-reduced-motion:reduce){.ob img{transition:none}}
+</style>
+</head>
+<body>
+<main id="stage"><h1 class="sr">El mapa de la curiositat</h1>
+<div id="sc"><svg id="map" viewBox="0 0 1024 763" role="group" aria-label="Mapa de les disciplines. Cada nom obre el seu tema."></svg></div>
+<p id="clau"><svg width="16" height="16" viewBox="-10 -10 20 20" aria-hidden="true"><path fill="#fff04d" d="M0-10L2.6-2.6 10 0 2.6 2.6 0 10-2.6 2.6-10 0-2.6-2.6Z"/></svg>Temes que ja tenen contingut</p>
+<a id="bib" href="#biblioteca">O com justificar una biblioteca &gt;</a></main>
+<section id="fin" hidden><div></div></section>
+<script>
+{
+/* ===== CONTINGUTS: per afegir una pàgina nova n'hi ha prou amb una línia aquí =====
+   tema: id d'un tema de T · url: fitxer al costat d'aquest · img: miniatura 4:3 */
+const OBRES=[
+{tema:"historia",url:"dinastia-catalana.html",img:"img/dinastia-catalana.jpg",nom:"La dinastia catalana",txt:"De Carlemany i la Marca Hispànica al Compromís de Casp, 759–1412. Mapa de conquestes i línia genealògica."},
+{tema:"pensament",url:"espiritualitat-oriental.html",img:"img/espiritualitat-oriental.jpg",nom:"Espiritualitat oriental",txt:"Línia temporal de l'Índia vèdica al Zen japonès, i el signe Om explicat traç a traç."},
+{tema:"religio",url:"ordes-croades.html",img:"img/ordes-croades.jpg",nom:"Ordes, croades i heretges",txt:"Templers, hospitalers, Cister, càtars i maçons: qui eren, què creien i què els uneix."}];
+/* ===== TEMES: id:[nom, descripció, tema pare, temes que connecta, icona] ===== */
+const T={
+pensament:["Història del pensament","Com ens hem explicat qui som, d'on venim i com cal viure.","",["persona","cosmogonia"],1],
+religio:["Religió","Creences, comunitats i institucions al voltant del sagrat.","pensament",[]],
+filosofia:["Filosofia","Les preguntes de fons i la manera de raonar-les.","pensament",[]],
+mitologia:["Mitologia","Els relats amb què cada cultura explica l'origen del món.","",["pensament","cosmogonia"]],
+ioga:["Ioga","Cos, respiració i ment: una filosofia que es practica.","",["persona","pensament"]],
+neurociencies:["Neurociències","El cervell, la ment i la conducta.","",["persona","tecnologia"],1],
+neurologia:["Neurologia","Com funciona el sistema nerviós i què passa quan falla.","neurociencies",[]],
+psicologia:["Psicologia","Com pensem, sentim i ens comportem.","neurociencies",[]],
+linguistica:["Lingüística","Com són les llengües i com les fem servir.","",["persona","neurociencies"]],
+musicoterapia:["Musicoteràpia","La música com a eina de salut.","",["persona","neurociencies"]],
+psicoanalisi:["Psicoanàlisi","L'inconscient, els somnis i la paraula.","",["persona","neurociencies"]],
+illusionisme:["Il·lusionisme","L'art d'enganyar la percepció i l'atenció.","",["persona","neurociencies"]],
+ia:["Intel·ligència artificial","Màquines que aprenen, raonen i conversen.","",["neurociencies","tecnologia"]],
+singularitat:["Singularitat","La hipòtesi d'una intel·ligència que superi la humana.","",["neurociencies","tecnologia"]],
+tecnologia:["Tecnologia","Eines i sistemes per transformar el món.","",["neurociencies","persona","ensenyament"],1],
+electricitat:["Electricitat","Generar, transportar i fer servir l'energia elèctrica.","tecnologia",[]],
+electronica:["Electrònica","Controlar el corrent per processar senyals.","tecnologia",[]],
+informatica:["Informàtica","Tractar la informació de manera automàtica.","tecnologia",[]],
+nanotecnologia:["Nanotecnologia","Fabricar a l'escala dels àtoms i les molècules.","",["persona","tecnologia"]],
+persona:["L'ésser humà","El centre del mapa: qui pregunta, aprèn i crea.","",["pensament","neurociencies","tecnologia","ensenyament","vida"],1],
+literatura:["Literatura","Explicar el món amb paraules.","persona",[]],
+poesia:["Poesia","La llengua portada al límit.","persona",[]],
+musica:["Música","El so organitzat com a art.","persona",[]],
+historia:["Història","Què ha passat, per què i com ho sabem.","",["persona","astres"]],
+aprenentatge:["Aprenentatge","Com adquirim coneixements i habilitats.","",["persona","ensenyament"]],
+ensenyament:["Ensenyament","Transmetre el que sabem i ensenyar a aprendre.","",["persona","tecnologia"],1],
+innovacio:["Innovació educativa","Noves maneres d'ensenyar i d'aprendre.","ensenyament",[]],
+gestio:["Gestió educativa","Organitzar centres, equips i recursos.","ensenyament",[]],
+teceducativa:["Tecnologia educativa","Eines digitals al servei de l'aula.","",["ensenyament","tecnologia"]],
+cosmogonia:["Cosmogonia","L'origen de l'univers, del mite a la ciència.","",["pensament","materia"],1],
+fisica:["Física","Les lleis que governen la matèria i l'energia.","",["cosmogonia","materia"]],
+matematiques:["Matemàtiques","El llenguatge dels patrons i les relacions.","",["cosmogonia","materia"]],
+materia:["Creació de la matèria","De les primeres partícules als àtoms.","",["cosmogonia","astres"],1],
+quantica:["Mecànica quàntica","Com es comporta el món a l'escala més petita.","materia",[]],
+particules:["Física de les partícules","Les peces elementals de la matèria.","materia",[]],
+astronomia:["Astronomia","Observar i entendre el cel.","",["materia","astres"]],
+astres:["Creació dels astres","Com es formen estrelles, planetes i galàxies.","",["materia","vida"],1],
+bioquimica:["Bioquímica","La química que fa possible la vida.","",["astres","vida"]],
+vida:["Creació de la vida","De les primeres cèl·lules a la diversitat actual.","",["astres","persona"],1],
+biologia:["Biologia","L'estudi dels éssers vius.","vida",[]],
+genetica:["Genètica","Com s'escriu i s'hereta la informació de la vida.","vida",[]]};
+/* ===== POSICIONS al mapa: [id, x, y, línies, gir] ===== */
+const L=[["religio",514,64,["RELIGIÓ"]],["filosofia",514,86,["FILOSOFIA"]],["pensament",512,191,["HISTÒRIA DEL PENSAMENT"]],["neurologia",765,63,["NEUROLOGIA"]],["psicologia",765,85,["PSICOLOGIA"]],["neurociencies",765,192,["NEUROCIÈNCIES"]],["ia",906,196,["INTEL·LIGÈNCIA ARTIFICIAL"],1],["singularitat",928,196,["SINGULARITAT"],1],["mitologia",248,252,["MITOLOGIA"]],["cosmogonia",123,281,["COSMOGONIA"]],["linguistica",633,229,["LINGÜÍSTICA"]],["musicoterapia",633,251,["MUSICOTERÀPIA"]],["ioga",496,276,["IOGA"],1],["literatura",398,320,["LITERATURA"]],["poesia",398,342,["POESIA"]],["musica",398,364,["MÚSICA"]],["psicoanalisi",675,331,["PSICOANÀLISI"]],["illusionisme",675,353,["IL·LUSIONISME"]],["tecnologia",897,389,["TECNOLOGIA"]],["electricitat",929,415,["ELECTRICITAT"]],["electronica",929,437,["ELECTRÒNICA"]],["informatica",929,459,["INFORMÀTICA"]],["nanotecnologia",729,420,["NANOTECNOLOGIA"]],["fisica",189,394,["FÍSICA"]],["matematiques",189,416,["MATEMÀTIQUES"]],["historia",399,468,["HISTÒRIA"]],["aprenentatge",577,465,["APRENENTATGE"],1],["astronomia",258,516,["ASTRONOMIA"]],["materia",146,577,["CREACIÓ DE","LA MATÈRIA"]],["quantica",146,635,["MECÀNICA QUÀNTICA"]],["particules",146,657,["FÍSICA DE LES PARTÍCULES"]],["bioquimica",439,555,["BIOQUÍMICA"]],["astres",367,577,["CREACIÓ DELS","ASTRES"]],["vida",513,577,["CREACIÓ DE","LA VIDA"]],["biologia",513,623,["BIOLOGIA"]],["genetica",513,645,["GENÈTICA"]],["ensenyament",765,577,["ENSENYAMENT"]],["innovacio",775,612,["INNOVACIÓ EDUCATIVA"]],["gestio",775,634,["GESTIÓ EDUCATIVA"]],["teceducativa",869,534,["TECNOLOGIA","EDUCATIVA"]],["persona",511,0,[]]];
+const ray=(n,a,b)=>Array.from({length:n},(_,i)=>{const t=i/n*2*Math.PI;return `M${(a*Math.cos(t)).toFixed(1)} ${(a*Math.sin(t)).toFixed(1)}L${(b*Math.cos(t)).toFixed(1)} ${(b*Math.sin(t)).toFixed(1)}`}).join("");
+const s='fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width=';
+const IC={
+pensament:[512,143,`<circle r="24" ${s}"2.5"/><path d="M0-24A24 24 0 0 1 0 24A12 12 0 0 1 0 0A12 12 0 0 0 0-24Z" fill="currentColor"/><circle cy="-12" r="4" fill="currentColor"/><circle cy="12" r="4" fill="#14255e"/>`],
+neurociencies:[766,142,`<path d="M-32 2C-36-8-28-16-22-17C-18-27-6-30 2-26C12-31 24-25 26-17C34-13 36-2 30 5C26 11 18 9 15 8L16 30H10L8 10C0 14-8 12-11 8C-19 12-29 10-32 2Z" fill="currentColor"/><path d="M-21-8Q-12-14-8-5M-9-20Q-2-12 4-18M3-6Q10-12 17-5M17-19Q14-12 23-9M-16 2Q-8-1-3 4" fill="none" stroke="#14255e" stroke-width="3.5" stroke-linecap="round"/>`],
+cosmogonia:[122,328,`<circle r="14" ${s}"5"/><path d="${ray(12,21,28)}" ${s}"5"/>`],
+tecnologia:[897,337,`<rect x="-29" y="-24" width="58" height="42" rx="4" ${s}"3"/><rect x="-23" y="-18" width="46" height="31" ${s}"2.5"/><path d="M-36 20H36L32 24H-32Z" ${s}"2"/>`],
+persona:[511,402,`<circle cy="-54" r="12" fill="currentColor"/><path d="M-14-39H14Q27-39 27-25V4Q27 10 22 10T17 4V-20H15V60Q15 66 9 66T3 60V14H-3V60Q-3 66-9 66T-15 60V-20H-17V4Q-17 10-22 10T-27 4V-25Q-27-39-14-39Z" fill="currentColor"/>`],
+materia:[159,520,`<g ${s}"4"><ellipse rx="33" ry="12" transform="rotate(45)"/><ellipse rx="33" ry="12" transform="rotate(-45)"/></g><circle r="5" fill="currentColor"/>`],
+astres:[369,519,`<g ${s}"2.5"><circle r="28"/><ellipse rx="13" ry="28"/><path d="M0-28V28M-28 0H28M-24-14H24M-24 14H24"/></g>`],
+vida:[513,518,`<g transform="rotate(35)"><path d="M0-34C14-34 14-20 12-8S14 34 0 34S-14 20-12 8S-14-34 0-34Z" fill="currentColor"/><path d="M-13-24H-20M-13-12H-20M-12 0H-20M-13 12H-20M-13 24H-20M13-24H20M13-12H20M12 0H20M13 12H20M13 24H20M0-34V-40M0 34V40" ${s}"3"/><g fill="#14255e"><circle cx="-4" cy="-22" r="3"/><circle cx="4" cy="-10" r="3.5"/><circle cx="-4" cy="3" r="3"/><circle cx="4" cy="14" r="3"/><circle cx="-3" cy="25" r="2.5"/></g></g>`],
+ensenyament:[765,517,`<path d="M0-28L36-16L0-4L-36-16Z" ${s}"3.5"/><path d="M-22-10V12Q0 28 22 12V-10" ${s}"3.5"/><path d="M33-15V14" ${s}"2.5"/><path d="M33 14L37 30Q33 36 29 30Z" fill="currentColor"/>`]};
+const Ln=[["M417 148H329L276 202",276,202,12],["M512 320V210",512,210,8],["M701 276H608L552 333",552,333,13],["M624 307H708L758 255",758,255,12],["M869 279V205L823 159",823,159,10],["M767 370H674L617 427",617,427,13],["M464 392H397L357 433",357,433,9],["M392 484H446L480 450",480,450,8],["M121 376V443L162 483",162,483,9],["M192 541H321",321,541,10],["M401 520H470",470,520,6],["M594 466V407L559 372",559,372,8],["M593 466V519L624 550",624,550,7],["M806 538H880L923 493",923,493,10]];
+/* ---- dibuix ---- */
+const $=q=>document.querySelector(q);
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let h='<g aria-hidden="true">';
+for(let i=0;i<520;i++){const x=rnd()*2600-790,y=rnd()*900-260,r=rnd();h+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(.4+r*r*1.5).toFixed(1)}" fill="${r>.8?'#d6c8ff':'#fff'}" opacity="${(.25+rnd()*.6).toFixed(2)}"/>`}
+h+=`<path d="M-900 470L-500 520L-260 455L0 492L60 500L110 545L190 548L300 562L350 600L430 622L500 655L560 668L622 692L660 672L640 640L634 600L655 560L720 530L800 520L880 486L940 478L1024 500L1300 440L1600 500L2000 470V1500H-900Z" fill="#000"/>
+<g fill="#000"><path transform="translate(0 14)" d="M652 482Q655 474 662 475Q670 477 668 486Q676 494 674 508L679 538L672 540L666 516L662 540H655L656 510Q648 500 652 482Z"/><path d="M330 492Q338 486 343 494Q344 502 340 506Q350 516 346 536L350 580H328L327 530Q322 512 332 505Z"/></g></g>`;
+h+='<text style="font:500 30px Montserrat,Arial,sans-serif" x="180" y="44" fill="#fff04d">el mapa de</text><text style="font:400 50px Anton,Impact,sans-serif" x="192" y="101" fill="#4a90e8" textLength="282" lengthAdjust="spacingAndGlyphs">LA CURIOSITAT</text>';
+h+='<g fill="none" stroke="#e8604c" stroke-width="5.5" aria-hidden="true">'+Ln.map(l=>`<path d="${l[0]}"/>`).join('')+'</g><g aria-hidden="true">'+Ln.map(l=>`<circle cx="${l[1]}" cy="${l[2]}" r="${l[3]}" fill="#e8604c"/><circle cx="${l[1]}" cy="${l[2]}" r="${(l[3]*.45).toFixed(1)}" fill="#ffe08a"/>`).join('')+'</g>';
+const te=id=>OBRES.some(o=>o.tema==id)||Object.keys(T).some(k=>T[k][2]==id&&te(k));
+const STAR='M0-10L2.6-2.6 10 0 2.6 2.6 0 10-2.6 2.6-10 0-2.6-2.6Z';
+L.forEach(([id,x,y,ls,rot])=>{const i=IC[id];
+h+=`<g class="t ${T[id][4]?'n':''}" role="link" tabindex="0" data-id="${id}" aria-label="${T[id][0]}${te(id)?', amb contingut':''}">`+(i?`<g transform="translate(${i[0]} ${i[1]})"><rect class="hit" x="-38" y="${id=='persona'?-70:-40}" width="76" height="${id=='persona'?140:76}"/>${i[2]}</g>`:'')+`<g class="lb" transform="${rot?`translate(${x} ${y}) rotate(-90)`:`translate(${x} ${y})`}">${ls.map((t,k)=>`<text y="${k*22}">${t}</text>`).join('')}</g></g>`});
+$('#map').innerHTML=h;
+const marca=()=>document.querySelectorAll('.t').forEach(g=>{const l=g.querySelector('.lb');l.querySelectorAll('.hit,.st').forEach(e=>e.remove());if(!l.firstChild)return;const b=l.getBBox();
+l.insertAdjacentHTML('afterbegin',`<rect class="hit" x="${b.x-5}" y="${b.y-1}" width="${b.width+10}" height="${b.height+2}"/>`);
+if(te(g.dataset.id))l.insertAdjacentHTML('beforeend',`<path class="st" d="${STAR}" transform="translate(${b.x-13} -6) scale(.95)"/>`)});
+const obre=g=>{location.hash=g.dataset.id};
+$('#map').addEventListener('click',e=>{const g=e.target.closest('.t');if(g)obre(g)});
+$('#map').addEventListener('keydown',e=>{const g=e.target.closest('.t');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();obre(g)}});
+/* ---- finestres ---- */
+const str=`<svg width="14" height="14" viewBox="-10 -10 20 20" aria-hidden="true"><path fill="currentColor" d="${STAR}"/></svg>`;
+const en=id=>`<a class="${T[id][4]?'n':''}" href="#${id}">${te(id)?str:''}${T[id][0]}</a>`;
+const card=o=>`<a href="${o.url}"><img src="${o.img}" alt="" width="800" height="600"><b>${o.nom}</b><span>${o.txt}</span></a>`;
+const sec=(t,c)=>c?`<div><h2>${t}</h2>${c}</div>`:'';
+const molla=(mig,cur,enr)=>`<nav class="mp" aria-label="On ets"><a class="bk" href="#${enr}">← Enrere</a><ol><li><a href="#">Mapa de la curiositat</a></li>${mig.map(i=>`<li><a href="#${i}">${T[i][0]}</a></li>`).join('')}<li aria-current="page">${cur}</li></ol></nav>`;
+let venia='';
+const pinta=()=>{const id=location.hash.slice(1),bib=id=='biblioteca',ok=bib||Object.hasOwn(T,id);
+$('#stage').hidden=ok;$('#fin').hidden=!ok;
+if(!ok){document.title='El mapa de la curiositat';const sc=$('#sc');if(sc.scrollWidth>sc.clientWidth)sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2;marca();scrollTo(0,0);if(venia)document.querySelector(`.t[data-id="${venia}"]`)?.focus({preventScroll:true});venia='';return}
+venia=id;let c;
+if(bib)c=molla([],'Biblioteca','')+`<div><h1 tabindex="-1">Biblioteca</h1><p class="ld">Tot el que ja es pot consultar i tots els temes del mapa.</p></div>`+sec('Continguts',`<div class="ob">${OBRES.map(card).join('')}</div>`)+sec('Tots els temes',`<div class="lk">${Object.keys(T).sort((a,b)=>T[a][0].localeCompare(T[b][0],'ca')).map(en).join('')}</div>`);
+else{const [n,d,p,cx]=T[id],ob=OBRES.filter(o=>o.tema==id),f=Object.keys(T).filter(k=>T[k][2]==id),pont=Object.keys(T).filter(k=>T[k][3].includes(id)&&!cx.includes(k));
+c=molla(p?[p]:[],n,p)+`<div><h1 tabindex="-1">${n}</h1><p class="ld">${d}</p></div>`+(ob.length?`<div class="ob">${ob.map(card).join('')}</div>`:f.some(te)?'':'<p class="bu">Encara no hi ha cap pàgina en aquest tema.</p>')+sec('Dins d\'aquest tema',f.length?`<div class="lk">${f.map(en).join('')}</div>`:'')+sec('Connecta amb',cx.length+pont.length?`<div class="lk">${[...cx,...pont].map(en).join('')}</div>`:'')}
+$('#fin>div').innerHTML=c;document.title=(bib?'Biblioteca':T[id][0])+' · El mapa de la curiositat';scrollTo(0,0);$('#fin h1').focus({preventScroll:true})};
+addEventListener('hashchange',pinta);pinta();document.fonts?.ready.then(()=>{if(!$('#stage').hidden)marca()});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!doctype html><html lang="ca"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><nav id="molla" aria-label="On ets"><a class="e" href="./#religio">← Enrere</a><ol><li><a href="./">Mapa de la curiositat</a></li><li><a href="./#pensament">Història del pensament</a></li><li><a href="./#religio">Religió</a></li><li aria-current="page">Ordes, croades i heretges</li></ol></nav>
+<title>Ordes, croades i heretges</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Pàgina il·lustrada en català sobre la fe dels templers, les croades, el Cister, els càtars, l'Hospital i la maçoneria. Un relat breu acompanya un diagrama en forma de riu que fa de línia del temps; cada cercle porta a una fita amb imatge ampliable. Inclou els antecedents, una taula de creences, un mapa de qui era dins o fora de l'Església i un pòster en PDF de dos fulls A4.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#17131a);--alt:light-dark(#f3f0f4,#211b25);--ink:light-dark(#1f1a22,#eeeaf0);--muted:light-dark(#5d5563,#b0a7b6);--line:light-dark(#dcd5df,#3b3341);
+--wine:#4a1024;--pale:#f8e9ec;
+--ante:light-dark(#75697c,#a79cae);--croades:light-dark(#b8650f,#eda24e);--temple:light-dark(#b3202c,#f0737b);--cister:light-dark(#2f7a54,#62c08f);--catars:light-dark(#7d46a0,#c093e0);--hospital:light-dark(#3c4657,#b3bfd2);--maco:light-dark(#2a5db5,#83aaf2);--altres:light-dark(#0f7480,#5cc3cf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.55 "Source Sans 3","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}
+h1,h2{font-family:"Grenze Gotisch","Palatino Linotype",Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6vw,3.7rem)}h2{font-size:clamp(1.9rem,4vw,2.5rem)}h3{font-size:1.12rem;line-height:1.25}
+.band{padding-block:clamp(32px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1160px;margin:0 auto;display:grid;gap:22px}
+.alt{background:var(--alt)}
+.lead{color:var(--muted);max-width:68ch}
+.hero{background:var(--wine);color:var(--pale)}
+.hero .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:36px}
+.hero .t{display:grid;gap:16px;justify-items:start}
+.hero p{max-width:52ch;font-size:1.1rem}
+.rose{width:100%;max-width:520px;justify-self:center;display:block}
+.pet{cursor:pointer}.pet .h{fill:#fff;opacity:0}.pet:hover .h{opacity:.16}.pet:focus-visible{outline:none}.pet:focus-visible .h{opacity:.3}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr);gap:22px}.rose{max-width:400px}}
+.btn{font:inherit;font-weight:700;border:0;border-radius:8px;min-height:46px;padding:10px 18px;background:#fff;color:#4a1024;cursor:pointer}
+.btn.d{background:var(--ink);color:var(--bg)}.btn[disabled]{opacity:.6}
+.st{font-size:.92rem;min-height:1.4em}
+:focus-visible{outline:3px solid var(--maco);outline-offset:3px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px 28px}
+.card{display:grid;gap:10px;align-content:start;scroll-margin-top:20px}
+.card .hd{display:flex;gap:14px;align-items:center}.card .hd svg{width:76px;height:76px;flex:none}
+.card .k{font-weight:700}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:.96rem}dt{color:var(--muted)}dd{margin:0}
+.ant article{display:grid;gap:8px;align-content:start}
+.th{padding:0;border:0;border-radius:10px;overflow:hidden;cursor:zoom-in;line-height:0;background:none;display:block;width:100%}
+.th svg{width:100%;height:auto;display:block}.th:hover svg{filter:brightness(1.07)}
+.when{font-weight:700;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.95rem;min-height:44px;padding:6px 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.chip i,.when i{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}.chip[aria-pressed=false]{opacity:.5}
+.rw:hover{background:var(--bg)}.rw b{display:block;line-height:1.2}.rw small{color:var(--muted);font-size:.88rem}
+@media(max-width:700px){.rw{grid-template-columns:minmax(0,1fr)}.rw .n{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.ax{margin-left:0}.ax span:nth-child(even){display:none}}
+.fi{display:grid;grid-template-columns:260px minmax(0,1fr);gap:8px 26px;padding-block:22px;border-top:1px solid var(--line);align-items:start}
+.fi .x{display:grid;gap:6px;max-width:70ch}.when{display:flex;gap:8px;align-items:center}
+.fl{animation:f 1.6s}@keyframes f{0%{background:var(--line)}}
+@media(max-width:640px){.fi{grid-template-columns:minmax(0,1fr)}}
+.cx article{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}.cx .e{display:flex}.cx .e svg{width:50px;height:50px}.cx .e svg+svg{margin-left:-10px}
+.my q{font-weight:700;font-size:1.12rem}@media(max-width:700px){.my article{grid-template-columns:minmax(0,1fr)}}
+.pv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.sf{position:relative;aspect-ratio:1123/794;overflow:hidden;border:1px solid var(--line);background:#fff}.sf>div{position:absolute;left:0;top:0;transform-origin:0 0}
+a{color:var(--maco)}
+.src{font-size:.95rem;color:var(--muted);padding-left:20px}
+.fil{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px 56px;align-items:start}
+.fil svg{width:100%;height:auto;display:block}.fil svg text{font-family:"Source Sans 3",sans-serif}
+.cap{display:grid;gap:8px;max-width:64ch}.cap+.cap{margin-top:30px}.cap h3{font-family:"Grenze Gotisch",Georgia,serif;font-size:1.65rem;line-height:1.1}
+.lk{display:flex;flex-wrap:wrap;gap:4px 18px}.lk a{display:inline-block;padding:9px 0;font-weight:700}
+.cre{width:100%;border-collapse:collapse;font-size:1rem}.cre th,.cre td{text-align:left;vertical-align:top;padding:12px 18px 12px 0;border-top:1px solid var(--line)}.cre thead th{border:0;font-size:1.1rem;padding-block:4px 10px}.cre td:first-child{font-weight:700;width:17%}
+@media(max-width:700px){.cre thead{display:none}.cre tr{display:block;border-top:1px solid var(--line);padding:14px 0}.cre td{display:block;border:0;padding:4px 0;width:auto!important}.cre td:first-child{font-size:1.15rem}.cre td[data-l]::before{content:attr(data-l) ". ";font-weight:700;color:var(--c)}}
+@media(min-width:861px){#riu{position:sticky;top:min(16px,calc(100vh - 1040px))}}
+@media(max-width:860px){.fil{grid-template-columns:minmax(0,1fr)}.fil svg{max-width:440px;margin:0 auto}}
+.rw b::after{content:"";display:inline-block;width:.45em;height:.45em;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 0 .18em .5em}.rw[aria-expanded=true] b::after{transform:rotate(-135deg);margin-bottom:-.05em}
+@media(max-width:700px){.ls{padding-left:0}}
+.tt{display:inline-block;padding:9px 0;font-weight:600}
+.sr{cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}#riu svg{user-select:none;-webkit-user-select:none}.pt:focus{outline:none}.pt.cur circle:first-child{stroke:var(--ink);stroke-width:4}.pt:focus-visible circle:first-child,.pt.fl circle:first-child{stroke:var(--ink);stroke-width:3}
+#tip{position:fixed;z-index:30;left:0;top:0;pointer-events:none;max-width:min(280px,calc(100vw - 16px));padding:9px 13px;border-radius:8px;background:var(--ink);color:var(--bg);line-height:1.3;box-shadow:0 3px 14px #0005}#tip b{display:block}#tip span{font-variant-numeric:tabular-nums}
+.pt.hov circle:first-child{stroke:var(--ink);stroke-width:3}
+#bk{position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;max-width:calc(100vw - 32px);border-radius:26px;overflow:hidden;background:var(--wine);color:#fff;border:1px solid #ffffff55;box-shadow:0 4px 18px #0006}
+#bk button{font:inherit;font-weight:700;color:inherit;background:none;border:0;min-height:50px;cursor:pointer}#bk button:hover{background:#ffffff22}#bk button:focus-visible{outline-offset:-5px;outline-color:#fff}
+#bb{padding:8px 8px 8px 20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#bx{width:48px;flex:none;font-size:1.3rem!important}
+.ant{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:26px}
+.mapa{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:24px 48px;align-items:center}
+.mapa svg{width:100%;height:auto;display:block}.mapa svg text{font-family:"Source Sans 3",sans-serif}.mapa{margin-top:18px}
+@media(max-width:860px){.mapa{grid-template-columns:minmax(0,1fr)}}
+#cap{position:absolute;left:-20000px;top:0;width:1123px}
+#ov{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;display:flex;padding:calc(72px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))}
+#ov .w{margin:auto;display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:center;max-width:1240px;width:100%}
+#ob{line-height:0;border-radius:12px;overflow:hidden}#ob svg{width:min(calc(100vw - 32px),720px,calc((100vh - 130px)*4/3));height:auto;display:block}
+#ov .c{flex:1 1 300px;max-width:48ch;display:grid;gap:12px}#oc{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:16px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.fl{animation:none}}
+</style><style>html{scroll-padding-top:calc(68px + env(safe-area-inset-top,0px))!important}
+#molla{position:sticky;top:0;z-index:20;margin-top:calc(-1*env(safe-area-inset-top,0px));padding:calc(5px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 5px max(16px,env(safe-area-inset-left,0px));background:#0b1136;color:#f3f6ff;display:flex;align-items:center;gap:14px;font:16px/1.3 Archivo,"Source Sans 3","Segoe UI",Arial,sans-serif;overflow-x:auto;white-space:nowrap}
+#molla ol{list-style:none;margin:0;padding:0;display:flex}#molla ol,#molla li{flex:none}#molla li{display:flex;align-items:center}#molla li+li::before{content:"›";padding:0 9px;color:#b9c4e6}
+#molla a{color:#4fdcea;padding:10px 0}#molla .e{flex:none;background:#fff04d;color:#14183a;font-weight:700;text-decoration:none;border-radius:22px;padding:10px 16px}#molla .e:hover{background:#fff}#molla [aria-current]{font-weight:700}
+#molla :focus-visible{outline:3px solid #fff04d;outline-offset:2px}header.hero{margin-top:0!important;padding-top:26px}@media(min-width:861px){#riu{top:min(68px,calc(100vh - 1040px))!important}}</style>
+
+<header class="band hero"><div class="in">
+<div class="t"><h1>Ordes, croades i heretges</h1>
+<p>Templers, hospitalers, monjos del Cister, càtars i maçons: qui eren, d'on venien i què els uneix de debò.</p>
+<p>Toca un vitrall de la rosassa per anar a cada tema.</p>
+<button class="btn" type="button" data-pdf>Descarrega el pòster (PDF)</button><div class="st" role="status"></div></div>
+<div id="rose"></div></div></header>
+
+<section class="band"><div class="in"><h2>El fil: com es viu de debò la fe?</h2>
+<p class="lead">Darrere de tots aquests noms hi ha una mateixa pregunta: què vol dir seguir Crist de debò, i com se salva una ànima? Cada grup hi respon a la seva manera.</p>
+<div class="fil"><div id="riu"></div><div id="caps"></div></div></div></section>
+
+<section class="band alt"><div class="in"><h2>Qui és qui</h2>
+<p class="lead">Només el Temple, l’Hospital i el Cister són ordes religiosos.</p>
+<div class="cards" id="cards"></div></div></section>
+
+<section class="band"><div class="in"><h2>Què creia cadascú</h2>
+<p class="lead">Templers, hospitalers i monjos del Cister comparteixen la fe de la primera columna: no els separa el que creuen, sinó com ho viuen.</p>
+<table class="cre" id="cre"></table>
+<div class="mapa"><div id="mapa"></div><div class="cap"><h3>Dins o fora, al claustre o al carrer</h3><p>La línia que decideix el destí de cadascú és l’horitzontal. Un monjo del Cister i un bon home càtar s’assemblen en la pobresa i l’austeritat. El primer té l’aprovació del papa; el segon és perseguit i sovint acaba a la foguera. I ser dins tampoc no és garantia per sempre: el Temple ho era, i el papa el va suprimir.</p><p class="lead">És una interpretació per orientar-se, no una mesura. La maçoneria hi surt a baix perquè no forma part de l’Església, no perquè sigui una altra confessió. Les croades no hi són: no eren un grup, sinó campanyes.</p></div></div></div></section>
+
+<section class="band alt"><div class="in"><h2>Antecedents: què havia passat abans</h2>
+<p class="lead">Cap d'aquests moviments surt del no-res. Entre els segles VI i XI es preparen la vida monàstica, la idea de guerra santa, la dissidència religiosa i els oficis de la pedra.</p>
+<div class="ant" id="ant"></div></div></section>
+
+<section class="band"><div class="in"><h2>Les fites</h2>
+<div class="chips" id="chips"></div><div id="fites"></div></div></section>
+
+<section class="band alt"><div class="in"><h2>Pòster per imprimir</h2><p class="lead">Dos fulls A4: els sis temes i les fites.</p>
+<div><button class="btn d" type="button" data-pdf>Descarrega el pòster (PDF)</button><div class="st" role="status"></div></div>
+<div class="pv"><div class="sf"></div><div class="sf"></div></div></div></section>
+
+<footer class="band"><div class="in"><h2>Fonts i notes</h2>
+<p class="lead">Les il·lustracions són dibuixos originals fets per a aquesta pàgina, no reproduccions d'obres històriques. En ampliar-les trobaràs un enllaç a fotografies reals. Les dates marcades amb «c.» són aproximades.</p>
+<ul class="src">
+<li><a href="https://patrimoni.gencat.cat/en/monuments/monuments/miravet-castle/cronologia">Castell de Miravet, cronologia</a> (Patrimoni, Generalitat de Catalunya)</li>
+<li><a href="https://www.enciclopedia.cat/lart-gotic-a-catalunya/lempremta-dels-ordes-religiosomilitars">L'empremta dels ordes religiosomilitars</a> (Enciclopèdia Catalana)</li>
+<li><a href="https://www.enciclopedia.cat/lart-gotic-a-catalunya/la-cultura-arquitectonica-del-cister-i-la-seva-influencia">La cultura arquitectònica del Cister</a> (Enciclopèdia Catalana)</li>
+<li><a href="https://en.wikipedia.org/wiki/History_of_Freemasonry">History of Freemasonry</a> (Wikipedia)</li>
+<li>Creences: <a href="https://en.wikipedia.org/wiki/Catharism">catarisme</a> i <a href="https://en.wikipedia.org/wiki/Freemasonry">maçoneria</a> (Wikipedia). Sobre els càtars, gairebé tot ens arriba pels seus adversaris.</li>
+</ul>
+<p class="lead">La resta de dades són de coneixement general sobre el període i no s'han contrastat una per una amb aquestes fonts.</p></div></footer>
+
+<div id="cap" aria-hidden="true"></div>
+<div id="tip" role="tooltip" hidden><b></b><span></span></div>
+<div id="bk" role="region" aria-label="Tornar enrere" hidden><button id="bb" type="button"></button><button id="bx" type="button" aria-label="Amaga el botó de tornar">×</button></div>
+<div id="ov" role="dialog" aria-modal="true" aria-labelledby="ot" hidden><button id="oc" type="button" aria-label="Tanca">×</button><div class="w"><div id="ob"></div><div class="c"><h2 id="ot"></h2><div class="when"><i id="od"></i><span id="os"></span></div><p id="oi"></p><p><a id="oa" target="_blank" rel="noopener">Fotografies reals a Wikimedia Commons</a></p></div></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+/* ---- peces de dibuix ---- */
+const R=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const C=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`;
+const P=(d,f,o='')=>`<path d="${d}" fill="${f}" ${o}/>`;
+const L=(d,s,w=2,o='')=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`;
+const T=(x,y,s,c,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${c}</g>`;
+const pat=f=>[0,90,180,270].map(a=>`<path d="M-2 -2L-9 -20Q0 -16 9 -20L2 -2Z" fill="${f}" transform="rotate(${a})"/>`).join('')+C(0,0,3.4,f);
+const mal=f=>[0,90,180,270].map(a=>`<path d="M0 0L-9 -20L0 -14L9 -20Z" fill="${f}" transform="rotate(${a})"/>`).join('');
+const jer=f=>R(-3,-20,6,40,f)+R(-20,-3,40,6,f)+R(-20,-6,3,12,f)+R(17,-6,3,12,f)+R(-6,-20,12,3,f)+R(-6,17,12,3,f)+[[-11,-11],[11,-11],[-11,11],[11,11]].map(([x,y])=>R(x-1.3,y-4,2.6,8,f)+R(x-4,y-1.3,8,2.6,f)).join('');
+const dove=f=>P('M-20 2Q-12 -4 -5 -2Q-10 -16 -2 -20Q6 -12 7 -4Q11 -9 16 -6L20 -4L16 -2Q14 9 2 10Q-4 10 -8 7L-18 12L-14 5Z',f);
+const comp=f=>L('M-17 4L0 19L17 4',f,4.4)+L('M-12 14L0 -17L12 14',f,4.4)+C(0,-18,3.4,f);
+const chq=()=>{let s='<g transform="rotate(38)">';for(let i=-4;i<4;i++)for(let j=0;j<2;j++)s+=R(i*7,j*7-7,7,7,(i+j)%2?'#c0262e':'#fff');return s+'</g>'};
+let u=0;
+const EM={croades:['#f6e3c2',jer('#a8560a')],temple:['#fbf7f2',pat('#b3202c')],cister:['#20232a',chq()],catars:['#6b3a8c',dove('#fff')],hospital:['#23272f',mal('#fff')],maco:['#234f9e',comp('#fff')],altres:['#0f7480',L('M0 -17V17M-11 -7H11','#fff',4.5)]};
+const em=(k,w=76)=>{const i='e'+u++;return `<svg viewBox="0 0 60 60" width="${w}" height="${w}" aria-hidden="true"><clipPath id="${i}"><circle cx="30" cy="30" r="27"/></clipPath><circle cx="30" cy="30" r="29" fill="#8d8290"/><circle cx="30" cy="30" r="27" fill="${EM[k][0]}"/><g clip-path="url(#${i})"><g transform="translate(30 30)">${EM[k][1]}</g></g></svg>`};
+const sky=(a,b)=>{const i='s'+u++;return `<linearGradient id="${i}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`+R(0,0,200,150,`url(#${i})`)};
+const tw=(x,y,w,h,c,d)=>{let s=R(x,y,w,h,c)+R(x+w*.62,y,w*.38,h,d);const n=Math.max(2,Math.round(w/9)),m=w/(2*n-1);for(let i=0;i<n;i++)s+=R(x+i*2*m,y-m*1.1,m,m*1.2,i>n*.55?d:c);return s};
+const win=(x,y,w,h,f)=>P(`M${x} ${y+h}V${y+w/2}A${w/2} ${w/2} 0 0 1 ${x+w} ${y+w/2}V${y+h}Z`,f);
+const mk=(x,y,s,a='#f4f0e8',b='#cfc8bb',c='#23222a')=>T(x,y,s,P('M-13 0Q-12 -34 -5 -42H5Q12 -34 13 0Z',a)+P('M4 0Q6 -30 3 -42H5Q12 -34 13 0Z',b)+(c?P('M-4 0V-40H4V0Z',c):'')+C(0,-47,8,c||a)+C(-1,-46,5.2,'#e2b592')+P('M-7 -24Q0 -18 7 -24V-19Q0 -13 -7 -19Z',b));
+const kn=(x,y,s,a,b,cr,m='#a7adb8')=>T(x,y,s,L('M17 0V-72',"#6b4a2b",2)+P('M17 -72L13.5 -63H20.5Z','#d9dde4')+R(-8,-10,6,10,'#6f7683')+R(2,-10,6,10,'#59606c')+P('M-12 -6Q-11 -34 -7 -40H7Q11 -34 12 -6Z',a)+P('M4 -6Q6 -30 4 -40H7Q11 -34 12 -6Z',b)+T(-1,-24,.33,cr)+P('M-7 -40V-52Q0 -60 7 -52V-40Z',m)+P('M2 -40V-57Q7 -55 7 -52V-40Z','#7f8694')+R(-6,-50,11,2.4,'#22252c'));
+const fire=(x,y,s)=>T(x,y,s,P('M0 0C-22 0 -22 -22 -10 -34C-10 -24 -4 -24 -4 -32C-6 -46 4 -54 8 -62C8 -46 22 -36 20 -18C19 -6 12 0 0 0Z','#e4571c')+P('M1 0C-12 0 -12 -13 -4 -20C-4 -13 2 -13 3 -24C12 -16 13 0 1 0Z','#ffc53d'));
+const hill=(y,f,k=14)=>P(`M0 ${y}Q50 ${y-k} 100 ${y}T200 ${y-k/3}V150H0Z`,f);
+const book=(x,y,s,l='#8a5a2c')=>T(x,y,s,P('M-44 6V-26Q-22 -34 0 -24Q22 -34 44 -26V6Q22 -2 0 8Q-22 -2 -44 6Z',l)+P('M-40 1V-28Q-20 -35 0 -25V3Q-20 -6 -40 1Z','#fdf8ea')+P('M40 1V-28Q20 -35 0 -25V3Q20 -6 40 1Z','#e9dfc6')+[-22,-16,-10,-4].map(v=>L(`M-34 ${v}Q-20 ${v-5} -6 ${v+1}M34 ${v}Q20 ${v-5} 6 ${v+1}`,'#8d7d66',1.2)).join(''));
+const boat=(x,y,s,cr,v='#fdf8ea')=>T(x,y,s,P('M-34 0H34Q28 14 16 14H-18Q-30 14 -34 0Z','#6b4226')+P('M6 0H34Q28 14 16 14H2Z','#4d2d18')+L('M0 0V-52','#4d2d18',2.5)+P('M-22 -46Q0 -52 22 -46Q28 -26 20 -8Q0 -14 -20 -8Q-27 -26 -22 -46Z',v)+T(0,-28,.62,cr));
+const sea=(y,a,b)=>R(0,y,200,150-y,a)+[8,22,38].map((d,i)=>L(`M0 ${y+d}q10 -5 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0`,b,1.6,`opacity="${.8-i*.2}"`)).join('');
+const scroll=(x,y,s,c)=>T(x,y,s,R(-32,-44,64,88,'#f6ebcd')+R(16,-44,16,88,'#e3d3aa')+R(-37,-50,74,9,'#8a5a2c','rx="4"')+R(-37,41,74,9,'#8a5a2c','rx="4"')+[-32,-25,-18,-11,-4,3].map((v,i)=>L(`M-24 ${v}H${i%2?16:23}`,'#7b6a50',1.6)).join('')+C(0,24,10,c)+C(-1.5,22.5,6,'#fff','opacity=".25"'));
+/* ---- escenes ---- */
+const S={
+regla:()=>sky('#5b4a6b','#b98f7c')+R(0,112,200,38,'#5a3a22')+R(0,112,200,5,'#7a5231')+win(132,14,42,70,'#ffe2a6')+L('M153 14V84M132 50H174','#5b4a6b',3)+book(88,108,1.35)+R(30,88,9,24,'#f3ead6')+P('M34.500 88C29 82 33 76 35 71C38 77 41 82 34.500 88Z','#ffc53d'),
+cluny:()=>sky('#8fbfe0','#f3e2c4')+hill(112,'#7fa35c')+R(40,72,120,48,'#e2cda4')+R(118,72,42,48,'#c2a878')+P('M34 72L60 52H142L166 72Z','#a5482f')+tw(60,38,22,40,'#ecd9b4','#c2a878')+P('M57 36L71 12L85 36Z','#a5482f')+tw(116,46,18,30,'#ecd9b4','#c2a878')+P('M113 44L125 24L137 44Z','#8a3a26')+[48,66,84,102,124,142].map(x=>win(x,88,9,20,'#5b3d2a')).join('')+hill(128,'#5f8544',8),
+treva:()=>sky('#e9b872','#f8e6c5')+hill(122,'#b98d4b')+T(100,74,1,P('M-4 -58H4L5 30L0 44L-5 30Z','#dfe4ea')+P('M0 -58H4L5 30L0 44Z','#a9b1bc')+R(-22,-20,44,7,'#b5822a')+R(-4,-46,8,26,'#5a3a22')+C(0,-50,7,'#b5822a'),180)+L('M60 104Q100 70 142 50','#4e6b2f',3)+[[76,90,20],[92,78,-60],[104,72,10],[120,60,-70],[132,56,5],[84,84,-50]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="11" ry="4.500" fill="#6c8f3f" transform="rotate(${r} ${x} ${y})"/>`).join('')+C(110,72,4,'#3d4c25'),
+cisma:()=>R(0,0,100,150,'#6e2338')+R(100,0,100,150,'#24407a')+P('M100 0L92 30L108 58L93 88L106 118L98 150H104L112 118L99 88L114 58L98 30L106 0Z','#f8e6c5')+T(50,72,1.5,R(-4,-26,8,56,'#f3d9a0')+R(-18,-14,36,8,'#f3d9a0'))+T(152,72,1.5,R(-4,-28,8,58,'#d9e2f2')+R(-18,-12,36,7,'#d9e2f2')+R(-10,-23,20,5,'#d9e2f2')+R(-11,12,22,5,'#d9e2f2','transform="rotate(20)"')),
+pelegri:()=>sky('#f0a35c','#fbe3b4')+C(150,58,17,'#fff3cf')+hill(98,'#d49a56',20)+T(150,84,.8,tw(-30,-14,60,16,'#e9c78e','#b98c50')+P('M-10 -16A12 12 0 0 1 14 -16Z','#d8a02c'))+hill(116,'#b87a3c',12)+P('M150 92Q110 104 120 118T60 150H110Q150 124 134 112T158 92Z','#f3d7a2')+mk(62,138,1.05,'#7a5231','#5a3a22','')+L('M82 140L76 72','#4d2d18',3)+C(58,92,0,'none')+P('M48 88Q62 76 76 88Z','#4d2d18'),
+bogomil:()=>sky('#3a3560','#a2708a')+P('M0 110L40 60L70 92L112 44L152 96L200 66V150H0Z','#5a4a72')+P('M112 44L152 96L200 66V150H126Z','#463a5e')+hill(122,'#2f2944')+fire(100,132,.62)+[42,66,134,158].map((x,i)=>mk(x,140-(i%3?0:2),.72,i%2?'#8b7aa0':'#6d5c84','#51445f','')).join(''),
+croada1:()=>sky('#e98b3e','#fbdba0')+C(48,46,16,'#fff0c4')+tw(24,66,152,40,'#e6bf86','#b98a50')+tw(16,48,24,60,'#f0cf9a','#b98a50')+tw(160,48,24,60,'#e6bf86','#a87a43')+P('M80 58A22 22 0 0 1 124 58Z','#d8a02c')+P('M106 37.500A22 22 0 0 1 124 58H106Z','#ad7c18')+R(78,58,48,14,'#f0cf9a')+win(88,80,24,28,'#5a3a22')+hill(110,'#a4683a',6)+[30,60,140,172].map((x,i)=>kn(x,146,.72,'#f3ead6','#cdbf9f',jer('#b3202c'))).join('')+L('M100 148V84','#5a3a22',2.5)+P('M100 84H130L122 94L130 104H100Z','#f8f2e4')+T(112,94,.36,jer('#b3202c')),
+citeaux:()=>sky('#a9d3c4','#eef3d6')+hill(88,'#7fae78',22)+hill(104,'#5c9460')+R(70,74,66,38,'#efe7d2')+R(112,74,24,38,'#cfc4a6')+P('M64 74L82 54H124L142 74Z','#7b6a5a')+win(80,86,8,16,'#4a4238')+win(98,86,8,16,'#4a4238')+hill(124,'#3f7a4c',8)+P('M0 134Q60 124 110 136T200 130V142Q140 148 100 146T0 146Z','#8cc7d8')+mk(38,132,.8)+L('M54 134L48 92','#6b4a2b',2.5)+P('M50 134L58 132L57 142Z','#7f8694')+[156,174,188].map((x,i)=>R(x-1.500,96,3,26,'#5a3a22')+C(x,90,11-i,'#2f6a3f')+C(x-3,87,6,'#4b8d57')).join(''),
+hospital:()=>R(0,0,200,150,'#d9c3a0')+R(0,0,200,62,'#c7ab80')+[0,68,136].map(x=>P(`M${x} 62A34 34 0 0 1 ${x+68} 62V0H${x}Z`,'#b0905f')+R(x-3,58,8,72,'#e9d8b8')).join('')+R(0,122,200,28,'#93714a')+T(100,34,.9,C(0,0,24,'#23272f')+mal('#fff'))+R(74,98,96,14,'#fbf6ea','rx="4"')+P('M96 98Q132 84 168 98V108H96Z','#7f2a34')+R(72,110,5,20,'#5a3a22')+R(166,110,5,20,'#5a3a22')+C(84,92,7.500,'#d9a47e')+T(44,136,1.1,P('M-13 0Q-12 -34 -5 -42H5Q12 -34 13 0Z','#23272f')+P('M4 0Q6 -30 3 -42H5Q12 -34 13 0Z','#14161b')+C(0,-48,7,'#e2b592')+P('M-8 -48A8 8 0 0 1 8 -48Q0 -53 -8 -48Z','#5a3a22')+T(-3,-24,.32,mal('#fff'))+L('M6 -28L24 -30','#23272f',6))+P('M68 98A9 7 0 0 0 86 98Z','#d8a02c','transform="translate(0 4)"'),
+bernat:()=>R(0,0,200,150,'#2c4a6b')+win(30,12,140,150,'#3d668f')+[[52,'#7fb5d6'],[84,'#e6c15a'],[116,'#7fb5d6']].map(([x,c])=>win(x,24,28,84,c)).join('')+L('M66 24V108M98 24V108M130 24V108M52 62H144','#1f3550',2)+R(0,122,200,28,'#5a3a22')+mk(98,146,1.7)+L('M140 146V50Q140 36 152 38Q160 42 154 50','#d8a02c',4),
+temple:()=>sky('#d8713a','#f8cf94')+tw(0,72,200,42,'#d9a868','#d9a868')+tw(132,40,44,74,'#e6bb7e','#b07f45')+P('M130 40A24 20 0 0 1 178 40Z','#d8a02c')+hill(118,'#8f5530',6)+kn(46,146,1.25,'#fbf7f2','#d3cbc0',pat('#b3202c'))+kn(100,148,1.42,'#fbf7f2','#d3cbc0',pat('#b3202c'))+kn(154,146,1.25,'#fbf7f2','#d3cbc0',pat('#b3202c')),
+miravet:()=>sky('#7fb0dc','#fbe2bd')+hill(84,'#9db07c',18)+P('M34 112L58 62L150 58L180 112Z','#c08a56')+P('M112 60L150 58L180 112H120Z','#97653a')+tw(56,34,92,32,'#e3b983','#b5854e')+tw(50,24,20,42,'#eec892','#b5854e')+tw(134,22,20,42,'#e3b983','#a37643')+tw(94,20,18,20,'#eec892','#b5854e')+[78,88,122].map(x=>R(x,44,3,9,'#4d2d18')).join('')+L('M102 14V2','#4d2d18',1.500)+P('M102 2H116V10H102Z','#fbf7f2')+T(109,6,.17,pat('#b3202c'))+hill(114,'#6d8f4b',8)+sea(118,'#4f8fae','#a6d2e2')+T(60,138,.55,P('M-34 0H34Q28 14 16 14H-18Q-30 14 -34 0Z','#6b4226')),
+poblet:()=>R(0,0,200,150,'#e8dcc0')+R(0,0,200,44,'#d3c29c')+P('M36 40H164V128H36Z','#9cc7a4')+hill(104,'#5c9460',10)+R(97,50,6,60,'#5a3a22')+[[100,44,20],[84,56,14],[116,56,14]].map(a=>C(...a,'#3f7a4c')).join('')+[0,1,2,3].map(i=>{const x=14+i*46;return P(`M${x-4} 130V20H${x+50}V130H${x+40}V68A17 17 0 0 0 ${x+6} 68V130Z`,'#efe4ca')+R(x+36,68,8,62,'#cdbb93')+R(x-4,64,12,6,'#bba87d')+C(x+23,34,7,'#cdbb93')+C(x+21.500,33,5,'#8a9d86')}).join('')+R(0,126,200,24,'#cdbb93')+R(0,126,200,5,'#f6edd8')+mk(158,148,.82),
+cataro:()=>sky('#e6a9c0','#f8e6c5')+hill(94,'#b48fc0',16)+T(150,92,1,R(-26,-26,52,28,'#e8cfa4')+R(6,-26,20,28,'#c0a273')+P('M-30 -26L-14 -42H16L30 -26Z','#a5482f')+win(-14,-14,10,16,'#5a3a22'))+hill(110,'#8aa35c',8)+P('M0 150Q80 118 200 122V150Z','#d9b67e')+mk(62,144,1.15,'#2a2833','#17161d','')+mk(94,146,1.05,'#34303f','#1f1c27','')+T(78,102,.3,book(0,0,1)),
+hattin:()=>sky('#e8a23c','#fae2a4')+C(150,34,18,'#fff6d6')+P('M0 100L36 62L58 82L88 54L124 100H200V150H0Z','#c98b45')+P('M36 62L58 82L52 104L30 100ZM88 54L124 100H90Z','#a76d30')+hill(118,'#b0743a',8)+T(56,134,.95,L('M0 14V-74','#5a3a22',3)+P('M0 -74Q22 -82 44 -72V-42Q22 -52 0 -44Z','#e9b52d')+P('M22 -70A9 9 0 1 0 30 -56A7 7 0 1 1 22 -70Z','#7a3d10'))+T(146,142,1,L('M-30 0L22 -26','#6b4a2b',3)+P('M-6 -14L24 -34L32 -18L4 -2Z','#f8f2e4')+T(14,-17,.32,jer('#b3202c'),-30)+P('M-34 4V-10Q-26 -20 -18 -10V4Z','#a7adb8')+R(-33,-6,14,2.500,'#22252c')),
+albigesa:()=>sky('#59405e','#d98a5e')+hill(104,'#6e5a4a',10)+tw(40,56,120,50,'#c79a6c','#8d6440')+tw(34,40,24,66,'#d6ab7d','#8d6440')+tw(142,40,24,66,'#c79a6c','#7b5434')+tw(88,30,24,60,'#d6ab7d','#8d6440')+fire(74,58,.62)+fire(126,60,.72)+fire(100,34,.45)+hill(124,'#4a3a34',8)+[22,48,152,180].map((x,i)=>kn(x,150,.75,i%2?'#c9433f':'#f3ead6',i%2?'#8f2a2a':'#cdbf9f',R(-4,-20,8,40,i%2?'#fff':'#b3202c')+R(-20,-4,40,8,i%2?'#fff':'#b3202c'))).join(''),
+montsegur:()=>sky('#6a86b8','#f6c9a6')+P('M0 112L30 84L60 100L200 70V150H0Z','#8d93ab')+P('M40 134L78 54Q100 34 124 52L170 134Z','#8b8f7c')+P('M104 42Q114 44 124 52L170 134H112Z','#676b5e')+tw(82,32,40,18,'#d9cdb4','#a39678')+hill(130,'#5f7d4b',8)+fire(40,146,.5)+fire(62,148,.62)+L('M82 128L96 108L90 96L106 80L98 62','#d9cdb4',2,'stroke-dasharray="3 4"'),
+acre:()=>sky('#8a4a5a','#f0a868')+tw(108,50,92,56,'#c98f66','#8a5638')+tw(118,30,26,76,'#d8a279','#8a5638')+tw(170,36,30,70,'#c98f66','#74452c')+fire(134,32,.55)+fire(182,40,.45)+sea(104,'#2b5876','#7fb0c9')+boat(46,124,1,pat('#b3202c'))+boat(112,136,.62,mal('#fff'),'#23272f'),
+caiguda:()=>sky('#2a2440','#a85a4a')+tw(20,60,38,54,'#5a4a62','#453850')+tw(62,76,90,38,'#5a4a62','#5a4a62')+tw(148,48,30,66,'#52425a','#3c3046')+R(0,112,200,38,'#33283a')+R(96,38,8,92,'#5a3a22')+mk(100,128,1.15,'#fbf7f2','#d3cbc0','')+T(100,100,.4,pat('#b3202c'))+fire(76,146,.9)+fire(126,146,.95)+fire(100,150,.72),
+rodes:()=>sky('#8cc0e6','#e6f0ea')+P('M96 104Q130 70 200 76V110H96Z','#c9b07c')+tw(110,64,90,34,'#eedcb0','#c4a873')+tw(120,44,26,54,'#f5e6c0','#c4a873')+tw(172,40,28,58,'#eedcb0','#b3965f')+sea(102,'#2f7fa8','#a6d8ea')+boat(54,122,1.25,mal('#fff'),'#b3202c')+T(159,50,.01,'')+L('M133 40V22','#5a3a22',2)+P('M133 22H153V33H133Z','#b3202c')+T(143,27.500,.22,mal('#fff')),
+gran:()=>R(0,0,200,150,'#234f9e')+R(0,0,200,104,'#2f63bd')+P('M0 150L60 100H140L200 150Z','#e9edf5')+[0,1,2,3,4].map(r=>{let s='';const y0=100+r*10,y1=y0+10,h=y=>(y-100)/50,x=(y,k)=>60-60*h(y)+k*(80+120*h(y))/6;for(let k=r%2;k<6;k+=2)s+=P(`M${x(y0,k)} ${y0}H${x(y0,k+1)}L${x(y1,k+1)} ${y1}H${x(y1,k)}Z`,'#22252c');return s}).join('')+[30,152].map(x=>R(x,34,18,80,'#f1e6cb')+R(x+11,34,7,80,'#c9b88e')+R(x-4,26,26,9,'#d8a02c')+R(x-4,112,26,8,'#c9b88e')).join('')+C(100,24,11,'#ffd66b')+Array.from({length:12},(_,i)=>L('M0 -15V-21','#ffd66b',2,`transform="translate(100 24) rotate(${i*30})"`)).join('')+T(100,74,1.35,comp('#fff')),
+};
+const pic=(k,t)=>`<svg viewBox="0 0 200 150" role="img" aria-label="Il·lustració: ${t}">${S[k]()}</svg>`;
+
+/* ---- continguts ---- */
+const G={ante:['Antecedents','#75697c'],croades:['Croades','#b8650f'],temple:['Temple','#b3202c'],cister:['Cister','#2f7a54'],catars:['Càtars','#7d46a0'],hospital:['Hospital','#3c4657'],maco:['Maçoneria','#2a5db5'],altres:['Altres','#0f7480']};
+const K=['croades','temple','cister','catars','hospital','maco'];
+const CARD={
+croades:['Campanyes militars','Guerres convocades o avalades pel papa. Qui hi anava feia vot i rebia indulgència. Les més conegudes van a Terra Santa, però també n’hi va haver a la península, al Bàltic i contra els càtars.','1095 – 1291 a Terra Santa','Creu cosida a la roba; la creu de Jerusalem és l’emblema del regne croat','Cau Acre el 1291; la idea dura segles'],
+temple:['Orde religiós i militar','«Pobres companys de Crist i del Temple de Salomó». Monjos que també combaten: protegeixen pelegrins, defensen castells i acaben gestionant una gran xarxa financera.','c. 1119 – 1312','Creu vermella sobre mantell blanc','Suprimit pel papa sota pressió de Felip IV de França'],
+cister:['Orde monàstic','Branca reformada dels benedictins que torna a la Regla estricta: pregària, treball manual i austeritat. No és un orde militar.','1098 – avui','Hàbit blanc amb escapulari negre. L’emblema mostra la banda escacada del seu escut','Continua, amb dues branques: Cister i trapencs'],
+catars:['Moviment cristià dissident','Creien en dos principis, el bé i el mal, i veien el món material com a obra del segon. Es deien «bons homes», «bones dones» o «bons cristians»; tenien un únic sagrament, el consolament.','c. 1143 – 1321','No en tenien: rebutjaven la creu. El colom és un símbol modern','Extingit per la croada i la Inquisició'],
+hospital:['Orde religiós i militar','Neix com a hospital de pelegrins a Jerusalem i es militaritza al segle XII. En desaparèixer el Temple, n’hereta la major part dels béns.','c. 1070 – avui','Creu blanca de vuit puntes; hàbit negre','Continua com a Orde de Malta, dedicat a l’assistència'],
+maco:['Fraternitat laica','Societat iniciàtica i filosòfica que fa servir els símbols dels constructors medievals. No és una religió ni un orde religiós, tot i que moltes lògies demanen creure en un ésser suprem.','1717 – avui','Escaire i compàs','Continua, dividida en diverses obediències']};
+const A=[
+{id:'regla',t:'La Regla de sant Benet',p:'c. 530',d:'Benet de Núrsia ordena la vida del monjo al voltant de la pregària, el treball i la lectura. El Cister voldrà tornar-hi al peu de la lletra, i també la regla del Temple hi beu.',i:'Un llibre obert sota la finestra de l’escriptori, amb una espelma. Els monestirs van conservar i copiar bona part dels textos d’Europa.',q:'Rule of Saint Benedict manuscript'},
+{id:'cluny',t:'Cluny i la reforma de l’Església',p:'910 – s. XI',d:'L’abadia de Cluny depèn només del papa i crea una xarxa enorme de monestirs. La seva riquesa provocarà la reacció austera del Cister. La reforma gregoriana reforça després el poder del papat.',i:'Una gran església romànica de torres i teulades vermelles, com ho va ser Cluny abans de ser enderrocada després de la Revolució Francesa.',q:'Cluny Abbey'},
+{id:'treva',t:'Pau i Treva de Déu',p:'989 – 1027',d:'L’Església limita la violència dels cavallers. L’assemblea de Toluges, al Rosselló, convocada el 1027 per l’abat Oliba, en fixa una de les primeres treves. De regular la guerra es passarà a dirigir-la.',i:'Una espasa clavada a terra i una branca d’olivera: la força sotmesa a la pau.',q:'Toulouges church Peace and Truce of God'},
+{id:'cisma',t:'El cisma d’Orient',p:'1054',d:'Roma i Constantinoble s’excomuniquen mútuament. La separació es consolida amb el temps, i la Primera Croada també es presenta com una ajuda als cristians d’Orient.',i:'La creu llatina i la creu ortodoxa separades per una esquerda.',q:'Hagia Sophia Istanbul'},
+{id:'pelegri',t:'Pelegrins i Manzikert',p:'1071',d:'Pelegrinar a Jerusalem és habitual des de fa segles. El 1071 els turcs seljúcides derroten els bizantins a Manzikert; el camí es torna insegur i l’emperador acaba demanant ajuda a Occident.',i:'Un pelegrí amb bordó camina cap a una ciutat emmurallada amb una cúpula daurada, a la llum del capvespre.',q:'Medieval pilgrim Jerusalem'},
+{id:'bogomil',t:'Els bogomils',p:'s. X – XI',d:'A Bulgària i als Balcans apareix un cristianisme dualista que rebutja la jerarquia i els sagraments. Molts historiadors hi veuen un precedent dels càtars; el grau d’influència es discuteix.',i:'Un grup reunit de nit al voltant d’un foc, lluny de les esglésies oficials.',q:'Bogomil stećak'}];
+const F=[
+{id:'hospital',g:'hospital',p:'c. 1070 – 1113',t:'L’hospital de Jerusalem',s:'Mercaders d’Amalfi hi funden un hospital; butlla papal el 1113.',d:'Mercaders d’Amalfi financen un hospital per a pelegrins a Jerusalem. El dirigeix el germà Gerard, i el 1113 el papa Pasqual II el reconeix com a orde. Al llarg del segle XII, amb Ramon del Puèi, hi afegeix la funció militar.',i:'La sala de malalts, amb arcs de pedra. Un germà amb l’hàbit negre i la creu blanca atén un malalt; se’ls anomenava «senyors malalts».',q:'Knights Hospitaller Jerusalem Muristan'},
+{id:'croada1',g:'croades',p:'1095 – 1099',t:'La Primera Croada',s:'Urbà II la convoca a Clarmont; conquesta de Jerusalem el 1099.',d:'El novembre de 1095, a Clarmont, Urbà II crida a alliberar Jerusalem. La ciutat cau el 15 de juliol de 1099, amb una matança de musulmans i jueus. Neixen quatre estats croats: Edessa, Antioquia, Trípoli i Jerusalem.',i:'Els croats davant les muralles de Jerusalem, amb la cúpula de la Roca al fons.',q:'Siege of Jerusalem 1099'},
+{id:'citeaux',g:'cister',p:'1098',t:'Neix el Cister',s:'Robert de Molesme funda Cîteaux, a la Borgonya.',d:'Robert de Molesme i una vintena de monjos s’instal·len a Cîteaux, un lloc pantanós de la Borgonya, per viure la Regla sense els luxes de Cluny. Esteve Harding hi dona forma jurídica amb la Carta de Caritat.',i:'Un monjo blanc amb eina de camp al costat d’un riu i d’una església senzilla. Els cistercencs buscaven valls apartades amb aigua i bosc.',q:'Cîteaux Abbey'},
+{id:'bernat',g:'cister',p:'1115 – 1153',t:'Bernat de Claravall',s:'Abat de Claravall; fa créixer l’orde fins a més de 300 cases.',d:'Entra a Cîteaux cap al 1112 amb una trentena de companys i el 1115 funda Claravall. Teòleg, predicador i conseller de papes, és l’home més influent del seu temps. Quan mor, el 1153, l’orde ja passa de tres-centes abadies.',i:'L’abat amb bàcul davant d’uns vitralls. Bernat, de fet, volia vidres sense color ni figures; aquí el color és una llicència del dibuix.',q:'Bernard of Clairvaux'},
+{id:'temple',g:'temple',p:'c. 1119 – 1139',t:'Els pobres cavallers de Crist',s:'Hug de Payns funda l’orde; aprovat al concili de Troyes (1129).',d:'Hug de Payns i uns quants cavallers es comprometen a protegir els pelegrins. El rei Balduí II els allotja a la zona del suposat Temple de Salomó, i d’aquí ve el nom. El concili de Troyes (1129) els dona regla i el 1139 el papa els fa dependre només d’ell.',i:'Tres cavallers amb el mantell blanc i la creu vermella, que es va afegir a l’hàbit cap al 1147.',q:'Knights Templar medieval'},
+{id:'catarisme',pic:'cataro',g:'catars',p:'c. 1143 – 1200',t:'Els bons homes d’Occitània',s:'Primeres notícies a Colònia (1143); arrelament al Llenguadoc.',d:'Les primeres notícies clares són de Colònia, el 1143. El moviment arrela al Llenguadoc, protegit per part de la noblesa. Els «perfectes» vivien en pobresa, castedat i sense menjar carn; els creients feien vida normal i rebien el consolament abans de morir.',i:'Dos bons homes vestits de negre, amb l’Evangeli a la mà. Viatjaven de dos en dos i treballaven per viure.',q:'Cathars Languedoc'},
+{id:'miravet',g:'temple',p:'1131 – 1153',t:'El Temple a la Corona d’Aragó',s:'Testament d’Alfons I (1134), pacte de 1143 i cessió de Miravet (1153).',d:'El 1131 i el 1132 reben Granyena i Barberà. Alfons el Bataller deixa el regne als ordes del Temple, de l’Hospital i del Sant Sepulcre; Ramon Berenguer IV en negocia la renúncia el 1143 a canvi de grans concessions. L’agost de 1153 els cedeix Miravet, sobre l’Ebre.',i:'El castell de Miravet damunt del cingle, amb l’Ebre a sota. És un dels millors exemples de castell convent templer.',q:'Castell de Miravet'},
+{id:'poblet',g:'cister',p:'1150 – 1176',t:'Poblet, Santes Creus i Vallbona',s:'Els tres grans monestirs del Cister català.',d:'Ramon Berenguer IV dona el lloc de Poblet als monjos de Fontfreda cap al 1150. El mateix any els Montcada funden Valldaura, que el 1168 ja és a Santes Creus. Vallbona de les Monges, femení, s’hi incorpora el 1176. Repoblen, conreen i administren les terres noves; Poblet serà panteó reial. Buidat el 1835, Poblet torna a tenir monjos des del 1940.',i:'El claustre: arcs repetits, pedra nua i un arbre al mig. La bellesa cistercenca és proporció i llum, no ornament.',q:'Monestir de Poblet claustre'},
+{id:'hattin',g:'croades',p:'1187 – 1192',t:'Hattin i Saladí',s:'Saladí recupera Jerusalem; la Tercera Croada no la reconquereix.',d:'Saladí destrueix l’exèrcit croat a Hattin el 4 de juliol de 1187 i recupera Jerusalem a l’octubre. Fa executar gairebé tots els templers i hospitalers capturats. La Tercera Croada, amb Ricard Cor de Lleó, recupera Acre però no Jerusalem.',i:'Les Banyes de Hattin sota el sol de juliol. La set va ser tan decisiva com les armes.',q:'Horns of Hattin'},
+{id:'albigesa',g:'catars',p:'1209 – 1229',t:'La croada albigesa',s:'Matança de Besiers; mort de Pere el Catòlic a Muret (1213).',d:'L’assassinat del legat Pere de Castellnou, monjo cistercenc, és el detonant. El 22 de juliol de 1209 cau Besiers amb una matança general. El setembre de 1213 Pere el Catòlic mor a Muret, defensant els seus vassalls occitans. El 1229 el Llenguadoc queda lligat a la corona francesa, i Catalunya s’orienta cap al Mediterrani.',i:'Una ciutat occitana assetjada i en flames. Va ser una croada de cristians contra terres cristianes.',q:'Carcassonne Cité'},
+{id:'montsegur',g:'catars',p:'1244 – 1321',t:'Montsegur i els últims càtars',s:'Més de 200 persones cremades el 16 de març de 1244.',d:'La Inquisició papal actua des dels anys 1230. Montsegur es rendeix el març de 1244 després de deu mesos de setge i més de dues-centes persones que no abjuren moren a la foguera. Guillem Belibasta, últim perfecte conegut, es refugia a Morella i és cremat el 1321.',i:'El cim de Montsegur i les fogueres al peu. El castell que s’hi veu avui és posterior al setge.',q:'Château de Montségur'},
+{id:'acre',g:'croades',p:'1291',t:'Cau Sant Joan d’Acre',s:'Fi dels estats croats a Terra Santa.',d:'Els mamelucs prenen Acre el maig de 1291. L’últim reducte a caure és la casa del Temple. Els ordes militars es retiren a Xipre i el Temple perd la raó per la qual havia nascut.',i:'Les naus del Temple i de l’Hospital s’allunyen de la ciutat en flames.',q:'Acre Templar tunnel citadel'},
+{id:'caiguda',g:'temple',p:'1307 – 1314',t:'La fi del Temple',s:'Detencions el 13 d’octubre de 1307; supressió el 1312.',d:'Felip IV de França, molt endeutat, fa detenir els templers el divendres 13 d’octubre de 1307. Les confessions s’obtenen sota tortura. A la Corona d’Aragó resisteixen: Miravet es rendeix el 12 de desembre de 1308. El concili de Tarragona de 1312 els declara innocents, però Climent V ja ha suprimit l’orde. Jacques de Molay, l’últim mestre, mor a la foguera el març de 1314.',i:'Jacques de Molay a la foguera, a París. Es va retractar de la confessió abans de morir.',q:'Jacques de Molay'},
+{id:'rodes',g:'hospital',p:'1310 – avui',t:'De Rodes a Malta i a Roma',s:'Rodes fins al 1522, Malta 1530–1798, avui seu a Roma.',d:'L’Hospital s’estableix a Rodes el 1310 i es fa potència naval. Solimà l’expulsa el 1522 i el 1530 Carles V li cedeix Malta, on resisteix el gran setge de 1565. Napoleó en treu els cavallers el 1798. Des del 1834 té la seu a Roma, i continua fent tasca mèdica i humanitària.',i:'Una galera amb la creu de vuit puntes davant d’un port fortificat.',q:'Palace of the Grand Master Rhodes'},
+{id:'gran',g:'maco',p:'1717 – 1738',t:'La Gran Lògia de Londres',s:'Data tradicional 1717; Constitucions d’Anderson 1723.',d:'Segons la tradició, quatre lògies de Londres s’uneixen el 24 de juny de 1717; alguns historiadors ho retarden fins al 1721. Les Constitucions d’Anderson (1723) en fixen les normes i la tolerància religiosa. El 1738 Climent XII prohibeix als catòlics de formar-ne part. La idea que els maçons descendeixen dels templers s’inventa en aquests mateixos anys: no hi ha cap document que ho provi.',i:'Interior simbòlic d’una lògia: dues columnes, terra escacat, escaire, compàs i la llum.',q:'Freemasonry square and compasses lodge'},
+];
+const B=[
+['Croades',1095,1291,'croades','1095–1291',[[1099,'croada1'],[1187,'hattin'],[1291,'acre']]],
+['Temple',1119,1312,'temple','c. 1119–1312',[[1129,'temple'],[1153,'miravet'],[1307,'caiguda']]],
+['Cister',1098,2026,'cister','1098 – avui',[[1098,'citeaux'],[1115,'bernat'],[1150,'poblet']]],
+['Càtars',1143,1321,'catars','c. 1143–1321',[[1143,'catarisme'],[1209,'albigesa'],[1244,'montsegur']]],
+['Hospital',1070,2026,'hospital','c. 1070 – avui',[[1113,'hospital'],[1310,'rodes']]],
+['Maçoneria',1717,2026,'maco','1717 – avui',[[1717,'gran']]]];
+
+/* ---- vista ---- */
+const by=id=>F.find(x=>x.id==id);
+
+const col=g=>`var(--${g})`;
+{let s='<svg class="rose" viewBox="-250 -250 500 500" role="group" aria-label="Rosassa amb els sis temes">';
+s+=C(0,0,246,'#2b0814')+C(0,0,240,'#d8ccc0')+P('M0 -240A240 240 0 0 1 0 240A240 240 0 0 0 0 -240Z','#b9ab9f')+C(0,0,222,'#2b0814');
+const gl=['#c9433f','#2f63bd','#d8a02c','#3f8a5c','#8c56b0','#4f8fae'];
+for(let i=0;i<24;i++){const a=i*15*Math.PI/180,b=(i*15+13)*Math.PI/180,m=(x,r)=>`${(r*Math.sin(x)).toFixed(1)} ${(-r*Math.cos(x)).toFixed(1)}`;s+=P(`M${m(a,216)}A216 216 0 0 1 ${m(b,216)}L${m(b,62)}A62 62 0 0 0 ${m(a,62)}Z`,gl[(i*5)%6],`opacity="${i%2?.95:.7}"`)}
+K.forEach((k,i)=>{const a=(i*60-90)*Math.PI/180,x=140*Math.cos(a),y=140*Math.sin(a);
+s+=`<g class="pet" role="link" tabindex="0" data-k="${k}" aria-label="${G[k][0]}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">`+C(0,0,69,'#b9ab9f')+C(-1.500,-1.500,67,'#ece2d6')+C(0,0,60,'#2b0814')+C(0,0,57,EM[k][0])+`<clipPath id="rp${i}"><circle r="57"/></clipPath><g clip-path="url(#rp${i})"><g transform="translate(0 -9) scale(${k=='cister'?2.6:1.55})">${EM[k][1]}</g></g>`+`<path d="M-57 30H57V60H-57Z" fill="#2b0814" clip-path="url(#rp${i})"/><text y="46" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" font-family="Source Sans 3,sans-serif">${G[k][0]}</text>`+`<circle class="h" r="57"/></g>`});
+s+=C(0,0,62,'#d8ccc0')+C(0,0,54,'#2b0814')+C(0,0,50,'#d8a02c')+C(0,0,30,'#c9433f')+[0,45,90,135].map(r=>L('M-50 0H50','#2b0814',3,`transform="rotate(${r})"`)).join('')+C(0,0,14,'#fbe9b8')+'</svg>';
+$('#rose').innerHTML=s}
+let on='';
+const flash=e=>{e.classList.remove('fl');void e.getBoundingClientRect();e.classList.add('fl')};
+const smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+/* cada salt recorda qui l'ha cridat, a quina alçada era i el filtre actiu */
+const trail=[];
+const showBack=()=>{const t=trail.at(-1);$('#bk').hidden=!t;if(t)$('#bb').textContent='← Torna '+t.label.replace(/^(?!al )/,'a ')};
+const jump=(e,from,label,flt=on,block='start')=>{if(!e)return;if(from){if(trail.at(-1)?.el===from)trail.pop();trail.push({y:scrollY,h:document.body.scrollHeight,el:from,id:from.id,top:from.getBoundingClientRect().top,label,flt});showBack()}e.scrollIntoView({behavior:smooth(),block});flash(e)};
+$('#bb').addEventListener('click',()=>{const t=trail.pop();if(!t)return;if(t.flt!==on){on=t.flt;draw()}
+if(t.id)t.el=document.getElementById(t.id)||t.el;
+scrollTo({top:document.body.scrollHeight==t.h||t.el.closest('#riu')?t.y:scrollY+t.el.getBoundingClientRect().top-t.top,behavior:smooth()});t.el.focus({preventScroll:true});flash(t.el);showBack()});
+$('#bx').addEventListener('click',()=>{trail.length=0;showBack()});
+/* ---- el fil ---- */
+const CAPS=[
+['Un món ple de Déu','A l’Europa del segle XI la fe no és una opinió: és l’aire que es respira. El Judici és una certesa. La por de condemnar-se és real, i també l’esperança de reparar el mal fet: resant, fent penitència o caminant mesos fins a un lloc sant.',[['regla','La Regla'],['pelegri','Els pelegrins']]],
+['Retirar-se per trobar Déu','La resposta més antiga és apartar-se. El monjo deixa la família, els béns i la voluntat pròpia, i prega també pels qui no poden. El Cister hi vol tornar de debò: feina al camp i parets nues, perquè res no distregui l’ànima.',[['citeaux','Neix el Cister'],['poblet','Poblet']]],
+['Trobar Crist en el malalt','A Jerusalem, uns germans prenen al peu de la lletra l’Evangeli: el que feu a un malalt, m’ho feu a mi. Per això l’Hospital anomena «senyors» els malalts. L’Orde de Malta encara fa aquesta feina.',[['hospital','L’hospital de Jerusalem']]],
+['Combatre en nom de Déu','Com pot matar qui segueix algú que va dir «estima els teus enemics»? L’Església presenta la croada com una penitència, un pelegrinatge amb armes. Molts hi van amb fe sincera, i molts hi cometen atrocitats. El templer ho porta a l’extrem: monjo i soldat alhora. A l’altra banda, musulmans i jueus ho viuen com una invasió i una matança.',[['croada1','La Primera Croada'],['temple','Els pobres cavallers']]],
+['Dubtar del món','Si Déu és bo, d’on ve el mal? Els càtars responen que aquest món no l’ha fet el Déu bo, i que l’ànima hi és presonera. Rebutgen la creu, la riquesa i la violència. L’Església primer hi envia predicadors; després, la croada i la Inquisició. A Montsegur, més de dues-centes persones prefereixen la foguera a renegar de la seva fe.',[['catarisme','Els bons homes'],['montsegur','Montsegur']]],
+['Quan la fe topa amb el poder','El 1291 es perd Acre, i amb ella la raó de ser del Temple. Un rei endeutat acusa els templers d’heretgia i la tortura fa la resta. Jacques de Molay es retracta de la confessió sabent que li costarà la vida.',[['acre','Cau Acre'],['caiguda','La fi del Temple']]],
+['Símbols sense dogma','Quatre segles després, la maçoneria recull les eines dels constructors de catedrals i en fa una altra cosa. No ofereix salvació: proposa que persones de creences diferents treballin juntes per millorar-se. No és la continuació d’aquesta fe, sinó un altre camí.',[['gran','La Gran Lògia']]],
+['Què en queda','Els monjos de Poblet encara canten les hores i l’Orde de Malta cura malalts. Dels càtars i dels templers només en queden pedres i preguntes. La del principi, com es viu de debò la fe, continua oberta.',[]]];
+$('#caps').innerHTML=CAPS.map(c=>`<article class="cap"><h3>${c[0]}</h3><p>${c[1]}</p>${c[2].length?`<div class="lk">${c[2].map(l=>`<a href="#f-${l[0]}">${l[1]}</a>`).join('')}</div>`:''}</article>`).join('');
+document.addEventListener('click',e=>{const a=e.target.closest('.lk a');if(!a)return;e.preventDefault();const h=a.getAttribute('href');const f0=on;if(!$(h)){on='';draw()}jump($(h),a,'«'+a.closest('.cap').querySelector('h3').textContent+'»',f0)});
+
+const CR=[['','Església de Roma','Càtars','Maçoneria'],
+['Qui ha fet el món?','Un sol Déu, que el va crear bo. El mal ve del pecat.','El món visible és obra del principi del mal; el regne del Déu bo és un altre.','No ho defineix. Parla del «Gran Arquitecte de l’Univers» i cadascú l’entén a la seva manera.'],
+['Qui és Jesús?','Déu fet home, mort i ressuscitat.','Un enviat del Déu bo, que només en aparença va tenir cos.','No s’hi pronuncia: hi ha maçons de religions diverses.'],
+['Com se salva l’ànima?','Per la gràcia, amb els sagraments, la penitència i les obres.','Amb el consolament. Qui no el rep torna a néixer en un altre cos.','No promet cap salvació. Busca la millora moral.'],
+['Qui pot parlar de Déu?','El clergat, amb permís del bisbe.','Els bons homes i també les bones dones.','A la majoria de lògies regulars no s’hi discuteix de religió.'],
+['Es pot matar?','No, però accepta la guerra justa i la croada.','No, mai, ni en guerra ni com a càstig.','No és una qüestió de doctrina; cadascú respon davant la llei.']];
+const KC=['','ante','catars','maco'];
+$('#cre').innerHTML='<thead><tr>'+CR[0].map((h,i)=>`<th scope="col" style="color:${i?col(KC[i]):''}">${h}</th>`).join('')+'</tr></thead><tbody>'+CR.slice(1).map(w=>'<tr>'+w.map((c,i)=>i?`<td data-l="${CR[0][i]}" style="--c:${col(KC[i])}">${c}</td>`:`<td>${c}</td>`).join('')+'</tr>').join('')+'</tbody>';
+{let m='<svg viewBox="0 0 360 350" role="img" aria-label="Mapa dels grups segons si viuen retirats o al mig del món, i si són dins o fora de l’Església"><rect x="0" y="26" width="360" height="150" fill="var(--ante)" opacity=".16"/><path d="M0 176H360" stroke="var(--ink)" stroke-width="2"/><path d="M180 26V326" stroke="var(--line)"/>';
+const q=(x,y,c,a='start')=>`<text x="${x}" y="${y}" font-size="14" fill="var(--muted)" text-anchor="${a}">${c}</text>`;
+m+=q(0,17,'Retirats del món')+q(360,17,'Al mig del món','end')+q(6,169,'Dins de l’Església')+q(6,195,'Fora de l’Església');
+[[30,56,'Cartoixans','altres'],[62,102,'Cister','cister'],[196,54,'Franciscans','altres'],[250,84,'Dominics','altres'],[196,114,'Hospital','hospital'],[262,144,'Temple','temple'],[206,216,'Valdesos','altres'],[104,250,'Càtars','catars'],[232,296,'Maçoneria','maco']].forEach(([x,y,n,k])=>m+=`<circle cx="${x}" cy="${y}" r="8" fill="var(--${k})"/><text x="${x+14}" y="${y+5}" font-size="15.500" font-weight="700" fill="var(--ink)">${n}</text>`);
+$('#mapa').innerHTML=m+'</svg>'}
+const press=(el,f)=>{el.addEventListener('click',f);el.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();f(e)}})};
+press($('#rose'),e=>{const p=e.target.closest('.pet');if(p)jump($('#c-'+p.dataset.k),p,'la rosassa')});
+$('#cards').innerHTML=K.map(k=>{const c=CARD[k];return `<article class="card" id="c-${k}"><div class="hd">${em(k)}<div><h3>${G[k][0]}</h3><div class="k" style="color:${col(k)}">${c[0]}</div></div></div><p>${c[1]}</p><dl><dt>Quan</dt><dd>${c[2]}</dd><dt>Final</dt><dd>${c[4]}</dd></dl></article>`}).join('');
+$('#ant').innerHTML=A.map(a=>`<article id="f-${a.id}"><button class="th" type="button" data-i="${a.id}" aria-label="Amplia la imatge: ${a.t}">${pic(a.id,a.t)}</button><div class="when">${a.p}</div><h3>${a.t}</h3><p>${a.d}</p></article>`).join('');
+const X0=1050,X1=2026,pc=v=>(v-X0)/(X1-X0)*100;
+const bars=(c)=>B.map(b=>[b,`<div class="br" style="left:${pc(b[1])}%;width:${pc(b[2])-pc(b[1])}%;background:${c(b[3])}"></div>`+b[5].map(([d])=>`<div class="dt" style="left:${pc(d)}%;color:${c(b[3])}"></div>`).join('')]);
+const draw=()=>{
+$('#chips').innerHTML=['',...K].map(k=>`<button class="chip" type="button" data-g="${k}" aria-pressed="${on==k}">${k?`<i style="background:${col(k)}"></i>${G[k][0]}`:'Totes'}</button>`).join('');
+$('#fites').innerHTML=F.filter(f=>!on||f.g==on).map(f=>`<article class="fi" id="f-${f.id}"><button class="th" type="button" data-i="${f.id}" aria-label="Amplia la imatge: ${f.t}">${pic(f.pic||f.id,f.t)}</button><div class="x"><div class="when"><i style="background:${col(f.g)}"></i>${f.p}<span style="color:${col(f.g)}">${G[f.g][0]}</span></div><h3>${f.t}</h3><p>${f.d}</p><div><a class="tt" id="l-${f.id}" href="#p-${f.id}">Situa-ho al riu del temps</a></div></div></article>`).join('')};
+draw();
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){on=b.dataset.g;draw();$(`.chip[data-g="${on}"]`).focus()}});
+const toFita=(id,from,label)=>{const f0=on;if(!$('#f-'+id)){on='';draw()}jump($('#f-'+id),from,label,f0)};
+document.addEventListener('click',e=>{const a=e.target.closest('.tt');if(!a)return;e.preventDefault();const id=a.id.slice(2);
+$$('.pt.cur').forEach(x=>x.classList.remove('cur'));const t=$('#p-'+id);t.classList.add('cur');jump(t,a,'«'+by(id).t+'»',on,'center')});
+
+{const Y=v=>v<=1350?62+(v-1050)*1.95:647+(v-1350)*.42,E=936;
+let t='<svg viewBox="0 0 360 992" role="group" aria-label="Riu de la fe: de l’Església de Roma en surten l’Hospital, el Cister i el Temple; els càtars se’n separen; la maçoneria neix a part, el 1717">';
+const tx=(x,y,c,z,f,o='')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${f}" ${o}>${c}</text>`;
+const ve=(x,y,n,f='var(--bg)',z=14)=>`<text transform="translate(${x+4.500} ${y}) rotate(-90)" font-size="${z}" font-weight="700" fill="${f}" text-anchor="middle">${n}</text>`;
+[1100,1200,1300,1500,1700].forEach(v=>t+=`<path d="M0 ${Y(v)}H326" stroke="var(--line)"/>`+tx(358,Y(v)+4,v,13,'var(--muted)','text-anchor="end"'));
+const row=n=>B.find(b=>b[0]==n)[5];
+const st=(x,y0,y1,k,n,d,ls,f)=>{const sx=x<185?176:194;t+=`<g class="sr" data-f="${f.map(q=>q.join(':')).join()}"><path class="pp0" d="M${sx} ${Y(y0)}C${sx} ${Y(y0)+34} ${x} ${Y(y0)+18} ${x} ${Y(y0)+58}V${y1?Y(y1):E}" fill="none" stroke="var(--${k})" stroke-width="21" stroke-linecap="${y1?'round':'butt'}"/>`+ls.map(y=>ve(x,y,n)).join('')+(y1?tx(x,Y(y1)+28,d,13,`var(--${k})`,'text-anchor="middle" font-weight="700"'):'')+'</g>'};
+st(24,1070,0,'hospital','Hospital','',[390,890],row('Hospital'));st(66,1098,0,'cister','Cister','',[390,890],row('Cister'));st(108,1119,1312,'temple','Temple','1312',[400],row('Temple'));
+st(278,1143,1321,'catars','Càtars','1321',[520],row('Càtars'));
+t+=`<path d="M185 34V${E}" stroke="var(--ante)" stroke-width="42"/>${ve(185,840,'Església de Roma','var(--bg)',15)}`;
+t+=`<g class="sr" data-f="${row('Croades').map(q=>q.join(':')).join()}"><path class="pp0" d="M185 ${Y(1095)}V${Y(1291)}" stroke="var(--croades)" stroke-width="22" stroke-linecap="round"/>${ve(185,446,'Croades, 1095–1291')}</g>`;
+t+=`<g class="sr" data-f="${row('Maçoneria').map(q=>q.join(':')).join()}"><path class="pp0" d="M278 ${Y(1717)-6}V${E}" stroke="var(--maco)" stroke-width="21"/>${ve(255,868,'Maçoneria','var(--maco)')}</g>`;
+t+=tx(185,22,'La fe comuna, segle XI',15,'var(--ink)','text-anchor="middle" font-weight="700"')+tx(80,60,'Dins de l’Església',14,'var(--muted)','text-anchor="middle"')+tx(282,60,'Fora',14,'var(--muted)','text-anchor="middle"')+tx(185,E+22,'Avui',15,'var(--ink)','text-anchor="middle" font-weight="700"')+tx(0,E+48,'Toca un cercle per llegir-ne la fita. Des del 1350 el temps hi va comprimit.',10.500,'var(--muted)').replace('10.500','10.5')+'</svg>';
+t=t.replace(/<text x="0" y="984".*?<\/text>/,'').replace('992"','964"');
+$('#riu').innerHTML=t+'<p class="lead" style="font-size:.95rem;margin-top:8px">Cada cercle és una fita: toca’l per llegir-la. Des del 1350 el temps hi va comprimit.</p>';
+/* cercles sobre cada braç, a l'alçada de la seva data */
+$$('#riu .sr').forEach(g=>{const p=g.querySelector('.pp0'),len=p.getTotalLength(),wide=g.dataset.f.includes('croada1');let last=-99;
+g.dataset.f.split(',').forEach(q=>{const [y,id]=q.split(':');let l=0,pt;for(;l<=len;l+=2){pt=p.getPointAtLength(l);if(pt.y>=Y(+y)&&pt.y-last>=24&&(wide||pt.x<=150||pt.x>=220))break}
+last=pt.y;g.insertAdjacentHTML('beforeend',`<g class="pt" id="p-${id}" role="link" tabindex="0" aria-label="${by(id).t}" transform="translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})"><circle r="7.5" fill="var(--bg)"/><circle r="12" fill="transparent"/><circle r="3.5" fill="var(--ink)"/></g>`)})});
+press($('#riu'),e=>{const g=e.target.closest('.sr');if(!g)return;let p=e.target.closest('.pt');
+if(!p)p=[...g.querySelectorAll('.pt')].sort((a,b)=>{const d=x=>{const c=x.getBoundingClientRect();return Math.abs(c.top+c.height/2-e.clientY)};return d(a)-d(b)})[0];
+hide();toFita(p.id.slice(2),p,'al riu de la fe')});
+/* quadre amb nom i data en passar el ratolí (o amb el teclat) per una fita */
+const tip=$('#tip');let cur=null;
+const hide=()=>{cur?.classList.remove('hov');cur=null;tip.hidden=true};
+const show=p=>{if(p===cur)return;hide();cur=p;p.classList.add('hov');const f=by(p.id.slice(2));
+tip.firstChild.textContent=f.t;tip.lastChild.textContent=f.p;tip.hidden=false;
+const c=p.firstChild.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+let x=c.right+12,y=c.top+c.height/2-h/2;
+if(x+w>innerWidth-8){x=c.left-12-w;if(x<8){x=Math.max(8,Math.min(innerWidth-w-8,c.left+c.width/2-w/2));y=c.top-h-10;if(y<8)y=c.bottom+10}}
+tip.style.transform=`translate(${Math.round(x)}px,${Math.round(Math.max(8,Math.min(innerHeight-h-8,y)))}px)`};
+const riu=$('#riu');
+riu.addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;const p=e.target.closest('.pt');p?show(p):hide()});
+riu.addEventListener('pointerleave',hide);
+riu.addEventListener('focusin',e=>{const p=e.target.closest('.pt');if(p?.matches(':focus-visible'))show(p)});
+riu.addEventListener('focusout',hide);addEventListener('scroll',hide,{passive:true})}
+
+/* ---- imatge ampliada ---- */
+const ov=$('#ov');let back=null;
+document.addEventListener('click',e=>{const b=e.target.closest('.th');if(!b)return;const f=[...F,...A].find(x=>x.id==b.dataset.i),g=f.g||'ante';
+$('#ob').innerHTML=pic(f.pic||f.id,f.t);$('#ot').textContent=f.t;$('#os').textContent=f.p+' · '+G[g][0];$('#od').style.background=col(g);$('#oi').textContent=f.i;$('#oa').href='https://commons.wikimedia.org/w/index.php?ns6=1&search='+encodeURIComponent(f.q);
+back=b;ov.hidden=false;ov.scrollTop=0;document.body.style.overflow='hidden';$('#oc').focus()});
+const close=()=>{if(ov.hidden)return;ov.hidden=true;document.body.style.overflow='';back?.focus()};
+ov.addEventListener('click',e=>{if(!e.target.closest('.c'))close()});document.addEventListener('keydown',e=>{if(e.key=='Escape')close()});
+
+/* ---- pòster ---- */
+const pg=h=>`<div class="pp" style="width:1123px;height:794px;padding:40px 46px;background:#fff;color:#1f1a22;font:12.5px/1.35 'Source Sans 3','Segoe UI',sans-serif;overflow:hidden;color-scheme:light">${h}</div>`;
+const tt=(t,z)=>`<div style="font-family:'Grenze Gotisch',Georgia,serif;font-weight:700;font-size:${z}px;line-height:1.1;color:#4a1024">${t}</div>`;
+const pages=[pg(tt('Ordes, croades i heretges',42)+`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px 26px;margin:18px 0 26px">`+K.map(k=>`<div style="display:flex;gap:12px"><div style="flex:none">${em(k,62)}</div><div><b style="font-size:15px">${G[k][0]}</b> <span style="color:${G[k][1]};font-weight:700">${CARD[k][0]}</span><div style="color:#5d5563">${CARD[k][2]}</div><div>${CARD[k][4]}.</div></div></div>`).join('')+'</div>'
++bars(g=>G[g][1]).map(([b,h])=>`<div style="display:flex;align-items:center;height:58px;border-top:1px solid #dcd5df"><div style="width:270px;padding-right:18px;flex:none;display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:14px">${b[0]}</b><span style="color:#5d5563">${b[4]}</span></div><div style="position:relative;flex:1;height:24px">${h.replace(/class="br" style="/g,'style="position:absolute;top:5px;height:14px;border-radius:7px;').replace(/class="dt" style="left:([\d.]+)%;color:([^"]+)"/g,'style="position:absolute;top:6px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#fff;border:3px solid $2;left:$1%"')}</div></div>`).join('')
++`<div style="position:relative;height:20px;margin-left:270px;border-top:1px solid #1f1a22;color:#5d5563">`+[1200,1400,1600,1800,2000].map(y=>`<div style="position:absolute;left:${pc(y)}%;top:3px;margin-left:-14px">${y}</div>`).join('')+'</div>'),
+pg(tt('Fites principals',34)+'<div style="margin-top:10px">'+F.map(f=>`<div style="display:flex;gap:14px;border-top:1px solid #dcd5df;font-size:14px;height:43px;align-items:center;white-space:nowrap"><div style="width:120px;font-weight:700">${f.p}</div><div style="width:92px;font-weight:700;color:${G[f.g][1]}">${G[f.g][0]}</div><div style="width:270px;font-weight:700">${f.t}</div><div>${f.s}</div></div>`).join('')+'</div>')];
+$('#cap').innerHTML=pages.join('');$$('.sf').forEach((e,i)=>e.innerHTML=pages[i].replace(/(id="|#)e(\d+)/g,'$1v$2'));
+const fit=()=>$$('.sf').forEach(e=>e.firstElementChild.style.transform=`scale(${e.clientWidth/1123})`);
+fit();const ro=new ResizeObserver(fit);ro.observe($('.pv'));
+const say=t=>$$('.st').forEach(e=>e.textContent=t);let busy=false;
+const build=async()=>{if(!window.html2canvas||!window.jspdf)throw Error('lib');await document.fonts?.ready;
+const pdf=new jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4',compress:true});let i=0;
+for(const p of $$('#cap .pp')){const c=await html2canvas(p,{scale:2.5,backgroundColor:'#ffffff',logging:false,scrollX:0,scrollY:-scrollY,windowWidth:1400});if(i++)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',.93),'JPEG',0,0,297,210)}
+return pdf.output('blob')};
+window.__build=build;
+$$('[data-pdf]').forEach(b=>b.addEventListener('click',async()=>{if(busy)return;busy=true;$$('[data-pdf]').forEach(x=>x.disabled=true);say('Generant el PDF…');const filename='Ordes-croades-heretges-poster.pdf';
+try{const data=await build();
+if(window.claude?.use){const d=await claude.use('downloads');if(!d)say('La descàrrega no està disponible en aquesta vista.');else try{await d.save({filename,data});say('PDF desat.')}catch(e){say(e?.code=='declined'?'Descàrrega cancel·lada.':'No s’ha pogut desar el PDF en aquesta vista.')}}
+else{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(u),4000);say('PDF generat.')}}
+catch(e){say('No s’ha pogut generar el PDF. Torna-ho a provar.')}
+finally{busy=false;$$('[data-pdf]').forEach(x=>x.disabled=false)}}));
+}
+</script>
+
+</body></html>
