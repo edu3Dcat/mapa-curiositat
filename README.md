@@ -24,7 +24,7 @@ No cal instal·lar ni compilar res. Les pàgines carreguen de fora els tipus de 
 
 ## El vídeo del títol
 
-En clicar «el mapa de la curiositat» s'obre una finestra amb un fragment de *The Big Bang Theory* (temporada 4, episodi 3, del minut 9:24 al 12:23) i una icona d'informació que l'explica. El vídeo no és al repositori: al web es pot triar des de l'ordinador, i si es posa a `video/fragment-mapa.mp4` en una còpia local, es reprodueix directament.
+En clicar «el mapa de la curiositat» s'obre una finestra amb un fragment de *The Big Bang Theory* (temporada 4, episodi 3, del minut 9:24 al 12:23) i una icona d'informació que l'explica. La finestra busca `video/fragment-mapa.mp4` (castellà) i `video/fragment-mapa-en.mp4` (original en anglès) i permet triar l'àudio. Si en falta un, fa servir l'altre; si no n'hi ha cap, es poden triar de l'ordinador.
 
 ## Com s'afegeix una pàgina
 
