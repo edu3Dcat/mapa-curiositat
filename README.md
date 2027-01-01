@@ -9,7 +9,13 @@ Mapa interactiu del coneixement humà i de les relacions entre disciplines. Cada
 | Tema | Pàgina | Fitxer |
 |---|---|---|
 | Història | La dinastia catalana | `dinastia-catalana.html` |
+| Història | Repúbliques i Restauració | `republiques-restauracio.html` |
+| Història | Imperis i revolucions | `imperis-revolucions.html` |
+| Història | Santa Tecla i Tarragona | `santa-tecla-tarragona.html` |
 | Història del pensament | Espiritualitat oriental | `espiritualitat-oriental.html` |
+| Filosofia | Hegel | `hegel.html` |
+| Psicologia | Tavistock i la influència | `tavistock.html` |
+| Psicoanàlisi | Freud | `freud.html` |
 | Religió | Ordes, croades i heretges | `ordes-croades.html` |
 
 Els temes amb contingut surten al mapa amb una estrella groga. El botó verd obre la biblioteca, amb la llista completa.
